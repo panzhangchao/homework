@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>寒假家长打印神器 · 楷体字帖 / 每日口算 / 自律积分（永久版）</title>
+
+  <!-- iPad / iPhone 添加到主屏幕 App 化配置 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="寒假成长神器" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
+  <!-- 免费可商用字体：霞鹜文楷 + 马善政毛笔楷书（国内高速镜像） -->
+  <link rel="preconnect" href="https://cdn.staticfile.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.staticfile.net/lxgw-wenkai-screen-webfont/1.7.0/lxgwwenkaiscreen.min.css" />
+  <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" />
+  <link rel="stylesheet" href="https://fonts.loli.net/css2?family=Ma+Shan+Zheng&display=swap" />
+
+  <style>
+    :root {
+      --bg: #fffbf5;
+      --surface: #ffffff;
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --primary-light: #ffedd5;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f3e8d8;
+      --shadow: 0 10px 30px rgba(249, 115, 22, 0.08);
+      --radius: 16px;
+      --active-copy-font: "LXGW WenKai Screen", "LXGW WenKai", "KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "楷体", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #fff8ee 0%, #fffdf9 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Access Gate Overlay */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .gate-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #fff;
+      font-size: 32px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.3);
+    }
+
+    .gate-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0 0 6px;
+    }
+
+    .gate-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.08em;
+      outline: none;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .gate-input:focus {
+      border-color: var(--primary);
+    }
+
+    .gate-err {
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      background: #fff4e6;
+      padding: 5px;
+      border-radius: 14px;
+      gap: 6px;
+      border: 1px solid #fde2c4;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: #9a3412;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-tab.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.26);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #e5e7eb;
+    }
+
+    .btn-secondary:hover {
+      border-color: #fdba74;
+      background: #fffaf5;
+    }
+
+    .btn-soft {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
+    .btn-soft:hover {
+      background: #fed7aa;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
+    }
+
+    .ipad-tip {
+      background: linear-gradient(90deg, #eff6ff, #f0fdf4);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 70px;
+      line-height: 1.5;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      border: 1px solid #fed7aa;
+      background: #fff7ed;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: #ffedd5;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: #fffaf5;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* A4 Preview Stage */
+    .preview-stage {
+      background: #eef2f7;
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid #dde3ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      overflow-x: auto;
+    }
+
+    .preview-toolbar {
+      width: 100%;
+      max-width: 794px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .a4-pages-wrap { display: flex; flex-direction: column; gap: 22px; width: 100%; align-items: center; }
+    .a4-sheet {
+      width: 794px;
+      min-height: 1123px;
+      background: #ffffff;
+      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.14);
+      padding: 36px 42px 32px;
+      color: #111827;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .sheet-header {
+      border-bottom: 2px solid #1f2937;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .sheet-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin: 0;
+      color: #111827;
+    }
+
+    .sheet-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      color: #374151;
+      flex-wrap: wrap;
+    }
+
+    .sheet-meta span strong {
+      border-bottom: 1px solid #6b7280;
+      padding: 0 8px 1px;
+      min-width: 56px;
+      display: inline-block;
+      text-align: center;
+    }
+
+    /* Tab 1: Copybook Grid */
+    .copybook-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .copybook-row {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+    }
+
+    .char-cell {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .char-cell svg.grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .char-glyph {
+      position: relative;
+      z-index: 2;
+      font-family: var(--active-copy-font);
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 1;
+      user-select: none;
+      transform: translateY(-1px);
+    }
+
+    .char-glyph.sample {
+      color: #111827;
+    }
+
+    .char-glyph.trace-hollow {
+      color: transparent !important;
+      -webkit-text-stroke: 1.15px rgba(17, 24, 39, 0.44);
+    }
+
+    .char-glyph.blank {
+      color: transparent !important;
+      -webkit-text-stroke: 0 !important;
+    }
+
+    .en-row {
+      position: relative;
+      height: 62px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .en-row svg.grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .en-glyph {
+      position: relative;
+      z-index: 2;
+      font-family: "LXGW WenKai Screen", "Comic Sans MS", "Trebuchet MS", sans-serif;
+      font-size: 36px;
+      letter-spacing: 0.08em;
+    }
+
+    .sheet-footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Tab 2: Math Worksheet */
+    .math-grid {
+      display: grid;
+      gap: 14px 20px;
+      margin-top: 8px;
+    }
+
+    .math-item {
+      display: flex;
+      align-items: center;
+      font-size: 19px;
+      font-weight: 600;
+      font-family: "Consolas", "Menlo", "PingFang SC", monospace;
+      padding: 7px 6px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .math-idx {
+      font-size: 12px;
+      color: #94a3b8;
+      width: 26px;
+      flex-shrink: 0;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .math-expr {
+      flex: 1;
+    }
+
+    .math-ans {
+      color: #dc2626;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    /* Tab 3: Habit & Star Bank */
+    .habit-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .star-hero {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 1.5px solid #fdba74;
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .star-count-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .star-big {
+      font-size: 44px;
+      line-height: 1;
+    }
+
+    .star-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: #c2410c;
+      line-height: 1;
+    }
+
+    .habit-board {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+
+    .task-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #f1f5f9;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    .task-card.done-today {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .task-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task-emoji {
+      font-size: 24px;
+    }
+
+    .task-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .task-pts {
+      font-size: 12px;
+      color: #d97706;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .reward-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #fde68a;
+      background: #fffbeb;
+      margin-bottom: 10px;
+    }
+
+    .log-list {
+      max-height: 170px;
+      overflow-y: auto;
+      font-size: 12px;
+      color: #475569;
+      border-top: 1px solid #f1f5f9;
+      margin-top: 12px;
+      padding-top: 10px;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px dashed #f1f5f9;
+    }
+
+    .backup-bar {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    /* Printable 21-day table */
+    .tracker-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .tracker-table th,
+    .tracker-table td {
+      border: 1.5px solid #334155;
+      text-align: center;
+      padding: 7px 3px;
+    }
+
+    .tracker-table th {
+      background: #fff7ed;
+      font-weight: 800;
+      color: #9a3412;
+    }
+
+    .tracker-table td.task-col {
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+      width: 170px;
+    }
+
+    .reward-print-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .reward-print-box {
+      border: 1.5px dashed #f97316;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #fffaf5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Toast & Demo Banner */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111827;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: all 0.28s ease;
+      z-index: 300;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .demo-banner {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: rgba(17, 24, 39, 0.9);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 90;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-banner.active {
+      display: flex;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .habit-board {
+        grid-template-columns: 1fr;
+      }
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 20px;
+      }
+      .char-glyph {
+        font-size: 28px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .topbar,
+      .no-print,
+      .preview-toolbar,
+      .toast,
+      .demo-banner,
+      .gate-overlay {
+        display: none !important;
+      }
+      .container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      .workspace {
+        display: block !important;
+      }
+      .preview-stage {
+        background: #fff !important;
+        border: none !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      .a4-pages-wrap { display: block !important; gap: 0 !important; }
+      .a4-sheet {
+        page-break-after: always;
+        break-after: page;
+        width: 100% !important;
+        min-height: auto !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+      }
+      .a4-sheet:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .char-glyph {
+        font-size: 44px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HTTPS 访问口令门禁（仅在 HTTPS 线上生效，本地打开或 ?demo=1 自动免口令） -->
+  <div id="access-gate" class="gate-overlay hidden no-print">
+    <div class="gate-card">
+      <div class="gate-icon">🎒</div>
+      <h2 class="gate-title">寒假家长打印神器 · 永久版</h2>
+      <p class="gate-sub">请输入购买后获得的【一码一户专属卡密】<br />单卡密最多支持绑定 5 台设备（手机/iPad/电脑），请勿公开传播</p>
+      <input type="text" id="gate-code-input" class="gate-input" placeholder="请输入 9 位专属卡密" onkeydown="if(event.key==='Enter') verifyAccessCode()" />
+      <div id="gate-err" class="gate-err"></div>
+      <button class="btn btn-primary" style="width:100%; padding:13px;" onclick="verifyAccessCode()">🔓 立即解锁永久使用</button>
+    </div>
+  </div>
+
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🎒</div>
+        <div>
+          <div class="brand-title">寒假家长打印神器 · 三合一永久版</div>
+          <div class="brand-sub">32首古诗+1-6年级生字成语 · 自动多页分页 · 无限口算 · iPad桌面App持久存档</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="copybook" onclick="switchTab('copybook')">✍️ 楷体古诗字帖</button>
+        <button class="nav-tab" data-tab="math" onclick="switchTab('math')">🧮 每日口算题卡</button>
+        <button class="nav-tab" data-tab="habit" onclick="switchTab('habit')">⭐ 21天自律积分</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn btn-primary" onclick="handlePrintCurrent()">🖨️ 打印 / 保存高清 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="ipad-tip no-print" id="ipad-tip">
+      <span>📱 <strong>iPad / iPhone 宝妈必看</strong>：在 Safari 浏览器打开本网址 → 点分享按钮 → 选「<strong>添加到主屏幕</strong>」，桌面秒变专属 App，退出重启<strong>星星进度永久不丢失</strong>！</span>
+      <button class="btn btn-secondary btn-sm" onclick="document.getElementById('ipad-tip').classList.add('hidden')">知道了</button>
+    </div>
+
+    <!-- ==================== TAB 1: COPYBOOK ==================== -->
+    <section id="tab-copybook" class="tab-section">
+      <div class="workspace">
+        <aside class="panel no-print">
+          <h2 class="panel-title">
+            ✍️ 楷体描红字帖设置
+            <span class="badge">45+ 海量字库</span>
+          </h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label>孩子姓名</label>
+              <input type="text" id="cb-name" value="陈思源" oninput="renderCopybook()" placeholder="例如：林小宝" />
+            </div>
+            <div class="field">
+              <label>年级 / 班级</label>
+              <input type="text" id="cb-grade" value="一年级(2)班" oninput="renderCopybook()" placeholder="例如：大班" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>📚 一键导入内置字库（古诗 / 生字 / 国学）</label>
+            <select id="cb-library" onchange="applyLibraryPreset(this.value)">
+              <option value="">— 选择一键导入（45+ 字库 · 自动多页分页不截断） —</option>
+              <optgroup label="🎋 小学必背古诗 · 1–3年级（18首）">
+                <option value="poem_jys">《静夜思》唐·李白</option>
+                <option value="poem_cx">《春晓》唐·孟浩然</option>
+                <option value="poem_ye">《咏鹅》唐·骆宾王</option>
+                <option value="poem_jn">《江南》汉乐府（江南可采莲）</option>
+                <option value="poem_hua">《画》唐·王维（远看山有色）</option>
+                <option value="poem_mn">《悯农》唐·李绅（锄禾日当午）</option>
+                <option value="poem_feng">《风》唐·李峤（解落三秋叶）</option>
+                <option value="poem_xc">《小池》宋·杨万里（泉眼无声惜细流）</option>
+                <option value="poem_cs">《池上》唐·白居易（小娃撑小艇）</option>
+                <option value="poem_sj">《所见》清·袁枚（牧童骑黄牛）</option>
+                <option value="poem_dgql">《登鹳雀楼》唐·王之涣</option>
+                <option value="poem_wls">《望庐山瀑布》唐·李白</option>
+                <option value="poem_yl">《咏柳》唐·贺知章（碧玉妆成一树高）</option>
+                <option value="poem_cj">《村居》清·高鼎（草长莺飞二月天）</option>
+                <option value="poem_jj">《绝句》唐·杜甫（两个黄鹂鸣翠柳）</option>
+                <option value="poem_jx">《江雪》唐·柳宗元（千山鸟飞绝）</option>
+                <option value="poem_mh">《梅花》宋·王安石（墙角数枝梅）</option>
+                <option value="poem_xyz">《寻隐者不遇》唐·贾岛</option>
+              </optgroup>
+              <optgroup label="🏮 小学必背古诗 · 4–6年级（14首）">
+                <option value="poem_sx">《山行》唐·杜牧（远上寒山石径斜）</option>
+                <option value="poem_qm">《清明》唐·杜牧（清明时节雨纷纷）</option>
+                <option value="poem_yzy">《游子吟》唐·孟郊（慈母手中线）</option>
+                <option value="poem_zwl">《赠汪伦》唐·李白（李白乘舟将欲行）</option>
+                <option value="poem_zfbdc">《早发白帝城》唐·李白</option>
+                <option value="poem_wtms">《望天门山》唐·李白</option>
+                <option value="poem_yhscq">《饮湖上初晴后雨》宋·苏轼</option>
+                <option value="poem_zljw">《赠刘景文》宋·苏轼（荷尽已无擎雨盖）</option>
+                <option value="poem_yr">《元日》宋·王安石（爆竹声中一岁除）</option>
+                <option value="poem_hxos">《回乡偶书》唐·贺知章</option>
+                <option value="poem_jyjr">《九月九日忆山东兄弟》唐·王维</option>
+                <option value="poem_frl">《芙蓉楼送辛渐》唐·王昌龄</option>
+                <option value="poem_tcs">《题西林壁》宋·苏轼（横看成岭侧成峰）</option>
+                <option value="poem_cc">《出塞》唐·王昌龄（秦时明月汉时关）</option>
+              </optgroup>
+              <optgroup label="📖 小学 1–6 年级高频易错生字（自动分页）">
+                <option value="grade1">一年级高频易错生字（24字 · 2页）</option>
+                <option value="grade2">二年级高频易错生字（24字 · 2页）</option>
+                <option value="grade3">三年级高频易错生字（24字 · 2页）</option>
+                <option value="grade4">四年级高频易错生字（24字 · 2页）</option>
+                <option value="grade5">五年级高频易错生字（24字 · 2页）</option>
+                <option value="grade6">六年级高频易错生字（24字 · 2页）</option>
+              </optgroup>
+              <optgroup label="✨ 分类四字成语大全（4大主题）">
+                <option value="cy_spring">写景春色成语（10个成语）</option>
+                <option value="cy_study">勤奋好学成语（10个成语）</option>
+                <option value="cy_fable">寓言故事成语（10个成语）</option>
+                <option value="cy_virtue">人物品质成语（10个成语）</option>
+              </optgroup>
+              <optgroup label="📜 经典国学启蒙（4套）">
+                <option value="szj">《三字经》经典节选</option>
+                <option value="dzg">《弟子规》总叙与入则孝</option>
+                <option value="qzw">《千字文》开篇（天地玄黄）</option>
+                <option value="slqm">《声律启蒙》一东节选</option>
+              </optgroup>
+            </select>
+            <div class="chips">
+              <button class="chip" onclick="applyCopybookPreset('name')">🌟 专属姓名强化</button>
+              <button class="chip" onclick="applyCopybookPreset('number')">🔢 数字 0-9</button>
+              <button class="chip" onclick="applyCopybookPreset('english')">🔤 英文 Aa-Zz</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>字帖标题</label>
+            <input type="text" id="cb-title" value="2027寒假每日练字描红纸" oninput="renderCopybook()" />
+          </div>
+
+          <div class="field">
+            <label>练习内容（支持任意汉字、古诗、姓名）</label>
+            <textarea id="cb-content" oninput="renderCopybook()">陈思源
+天地人和风雪月春</textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>练字字体（免费可商用）</label>
+              <select id="cb-font" onchange="applyCopyFont()">
+                <option value="wenkai" selected>霞鹜文楷（标准硬笔推荐）</option>
+                <option value="mashanzheng">马善政楷书（软笔国风）</option>
+                <option value="syskaiti">系统正楷（电脑自带楷体）</option>
+                <option value="custom" id="custom-font-opt" disabled>本地导入字体（未导入）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>排版模式</label>
+              <select id="cb-layout" onchange="renderCopybook()">
+                <option value="single" selected>单字精练（每行1字）</option>
+                <option value="poem">整篇连排（适合古诗/成语）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-size:12px; color:#6b7280;">想用电脑里自己的字库？</span>
+            <label for="cb-font-upload" class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">📂 导入本地 .ttf/.otf</label>
+            <input type="file" id="cb-font-upload" accept=".ttf,.otf,.woff,.woff2" class="hidden" onchange="loadLocalFont(this)" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>格子样式</label>
+              <select id="cb-grid" onchange="renderCopybook()">
+                <option value="mi">米字格（推荐）</option>
+                <option value="tian">田字格</option>
+                <option value="english">四线三格（英文）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>描红风格</label>
+              <select id="cb-trace-style" onchange="renderCopybook()">
+                <option value="solid" selected>浅灰实心描红（标准）</option>
+                <option value="hollow">空心轮廓描红（启蒙）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>格子颜色</label>
+              <select id="cb-color" onchange="renderCopybook()">
+                <option value="#ef4444">经典朱红</option>
+                <option value="#16a34a">护眼翠绿</option>
+                <option value="#64748b">黑白省墨灰</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>描红格数（单字模式）</label>
+              <select id="cb-trace-count" onchange="renderCopybook()">
+                <option value="4">1范字+3描红+6临摹</option>
+                <option value="6" selected>1范字+5描红+4临摹</option>
+                <option value="10">整行全描红（零基础）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <span>单字模式：姓名单独占前 3 行强化</span>
+            <input type="checkbox" id="cb-name-repeat" checked onchange="renderCopybook()" />
+          </div>
+
+          <button class="btn btn-primary" style="width:100%" onclick="handlePrintCurrent()">🖨️ 立即打印 / 保存高清 A4 PDF</button>
+        </aside>
+
+        <div class="preview-stage">
+          <div class="preview-toolbar no-print">
+            <div class="preview-label">📄 A4 实时预览（多款手写楷体 · 矢量格子无水印）</div>
+            <button class="btn btn-soft btn-sm" onclick="applyCopybookPreset('name')">✨ 一键生成姓名专页</button>
+          </div>
+
+          <div id="cb-pages-container" class="a4-pages-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MATH ==================== -->
+    <section id="tab-math" class="tab-section hidden">
+      <div class="workspace">
+        <aside class="panel no-print">
+          <h2 class="panel-title">
+            🧮 口算题卡设置
+            <span class="badge">无限随机不重复</span>
+          </h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label>孩子姓名</label>
+              <input type="text" id="m-name" value="陈思源" oninput="renderMathMeta()" />
+            </div>
+            <div class="field">
+              <label>题卡标题</label>
+              <input type="text" id="m-title" value="寒假每日口算提速训练" oninput="renderMathMeta()" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>难度与年级</label>
+            <select id="m-level" onchange="generateMath()">
+              <option value="k">幼小衔接（10以内加减法）</option>
+              <option value="g1" selected>一年级（20以内进退位加减）</option>
+              <option value="g2">二年级（100以内加减 + 表内乘除）</option>
+              <option value="g3">三年级（两位数乘一位数 + 混合运算）</option>
+              <option value="g4">四年级（三位数运算 + 括号四则混合）</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>每页题量</label>
+              <select id="m-count" onchange="generateMath()">
+                <option value="20">20 题（启蒙轻松）</option>
+                <option value="30">30 题（每日标准）</option>
+                <option value="40" selected>40 题（一页刚好）</option>
+                <option value="60">60 题（提速强化）</option>
+                <option value="80">80 题（寒假冲刺）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>排版列数</label>
+              <select id="m-cols" onchange="renderMath()">
+                <option value="2">2 列（超大字护眼）</option>
+                <option value="3">3 列（舒适间距）</option>
+                <option value="4" selected>4 列（标准 A4）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <span>加入「填空题型」如 8 + ( ) = 15</span>
+            <input type="checkbox" id="m-blank" onchange="generateMath()" />
+          </div>
+
+          <div class="toggle-row">
+            <span>显示红字答案（家长 10 秒批改）</span>
+            <input type="checkbox" id="m-show-ans" onchange="renderMath()" />
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:6px;">
+            <button class="btn btn-soft" style="flex:1" onclick="generateMath()">🔄 换一套新题</button>
+            <button class="btn btn-primary" style="flex:1" onclick="handlePrintCurrent()">🖨️ 打印题卡</button>
+          </div>
+        </aside>
+
+        <div class="preview-stage">
+          <div class="preview-toolbar no-print">
+            <div class="preview-label">📄 A4 口算题卡预览（整除保证 · 无负数陷阱）</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="toggleMathAns()">👁️ 切换红字答案</button>
+              <button class="btn btn-soft btn-sm" onclick="generateMath()">🎲 换一套新题</button>
+            </div>
+          </div>
+
+          <div class="a4-sheet" id="math-sheet">
+            <div class="sheet-header">
+              <h1 class="sheet-title" id="m-sheet-title">寒假每日口算提速训练</h1>
+              <div class="sheet-meta">
+                <span>姓名：<strong id="m-sheet-name">陈思源</strong></span>
+                <span>用时：<strong>&nbsp;&nbsp;分&nbsp;&nbsp;秒</strong></span>
+                <span>得分：<strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ 100</strong></span>
+              </div>
+            </div>
+            <div id="m-sheet-body" class="math-grid"></div>
+            <div class="sheet-footer">
+              <span>错题订正区：____________________________________________________</span>
+              <span>家长签字：____________</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HABIT & STAR BANK ==================== -->
+    <section id="tab-habit" class="tab-section hidden">
+      <div class="habit-tabs no-print">
+        <button class="btn btn-primary" id="btn-habit-interactive" onclick="switchHabitMode('interactive')">🎮 电脑 / iPad 互动积分模式</button>
+        <button class="btn btn-secondary" id="btn-habit-print" onclick="switchHabitMode('print')">🖨️ A4 贴墙 21 天打印打卡表</button>
+      </div>
+
+      <div id="habit-interactive-view" class="no-print">
+        <div class="star-hero">
+          <div class="star-count-box">
+            <div class="star-big">⭐</div>
+            <div>
+              <div style="font-size:13px; color:#9a3412; font-weight:700;">
+                <span id="hb-child-label">陈思源</span> 的寒假自律积分银行（本机独立保存，互不影响）
+              </div>
+              <div style="display:flex; align-items:baseline; gap:8px; margin-top:4px;">
+                <span class="star-num" id="hb-star-total">12</span>
+                <span style="font-size:14px; font-weight:700; color:#b45309;">颗小星星</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="hb-child-input" value="陈思源" onchange="updateHabitChild(this.value)" style="width:110px; padding:8px 10px; border-radius:10px; border:1.5px solid #fdba74; font-weight:700;" placeholder="孩子名字" />
+            <button class="btn btn-secondary btn-sm" onclick="resetTodayChecks()">🌅 开启新的一天</button>
+            <button class="btn btn-secondary btn-sm" onclick="restoreDefaultTasks()">🔄 恢复默认任务</button>
+            <button class="btn btn-soft btn-sm" onclick="switchHabitMode('print')">🖨️ 贴墙打印表</button>
+          </div>
+        </div>
+
+        <div class="habit-board">
+          <div class="panel">
+            <h2 class="panel-title">
+              📋 今日打卡任务（点一下赚星星）
+              <span class="badge" id="hb-progress-badge">今日 0 / 6</span>
+            </h2>
+            <div id="hb-task-list"></div>
+
+            <div style="display:flex; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid #f1f5f9;">
+              <input type="text" id="new-task-name" placeholder="新增自定义任务，如：练琴20分钟" style="flex:1; padding:9px 12px; border:1.5px solid #e5e7eb; border-radius:10px; font-size:13px;" />
+              <input type="number" id="new-task-pts" value="2" min="1" max="20" style="width:64px; padding:9px 8px; border:1.5px solid #e5e7eb; border-radius:10px; font-size:13px; text-align:center;" />
+              <button class="btn btn-soft btn-sm" onclick="addHabitTask()">＋ 添加</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">
+              🎁 孩子愿望兑换商城
+              <span class="badge">正向激励</span>
+            </h2>
+            <div id="hb-reward-list"></div>
+
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <input type="text" id="new-reward-name" placeholder="新增奖励，如：周末去游乐场" style="flex:1; padding:9px 12px; border:1.5px solid #e5e7eb; border-radius:10px; font-size:13px;" />
+              <input type="number" id="new-reward-cost" value="20" min="1" max="200" style="width:64px; padding:9px 8px; border:1.5px solid #e5e7eb; border-radius:10px; font-size:13px; text-align:center;" />
+              <button class="btn btn-soft btn-sm" onclick="addHabitReward()">＋ 添加</button>
+            </div>
+
+            <div class="log-list" id="hb-log-list"></div>
+          </div>
+        </div>
+
+        <div class="backup-bar">
+          <div>
+            <strong>🛡️ 进度防丢 & 跨设备同步</strong>：换手机/换 iPad 时，点右侧复制存档码发给微信，在新设备点恢复即可 1 秒同步所有星星！
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-secondary btn-sm" onclick="exportProgressCode()">💾 一键复制存档码</button>
+            <button class="btn btn-soft btn-sm" onclick="importProgressCode()">📥 粘贴恢复进度</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="habit-print-view" class="hidden">
+        <div class="preview-stage">
+          <div class="preview-toolbar no-print">
+            <div class="preview-label">📄 A4 贴墙打卡表（打印贴冰箱/书桌前，每天完成画 ⭐ 或贴贴纸）</div>
+            <button class="btn btn-primary btn-sm" onclick="handlePrintCurrent()">🖨️ 打印 21 天打卡表</button>
+          </div>
+
+          <div class="a4-sheet" id="habit-sheet">
+            <div class="sheet-header">
+              <h1 class="sheet-title">2027 寒假 21 天自律成长打卡表</h1>
+              <div class="sheet-meta">
+                <span>挑战小达人：<strong id="hb-print-name">陈思源</strong></span>
+                <span>起止日期：<strong>&nbsp;&nbsp;月&nbsp;&nbsp;日 至 &nbsp;&nbsp;月&nbsp;&nbsp;日</strong></span>
+              </div>
+            </div>
+
+            <p style="font-size:13px; color:#475569; margin:0 0 8px;">
+              📌 <strong>打卡规则</strong>：每天主动完成一项任务，家长在对应日期格内画「⭐」或打「✔」，攒够对应星星即可随时兑换下方愿望奖励！
+            </p>
+
+            <table class="tracker-table" id="hb-print-table"></table>
+
+            <h3 style="margin:20px 0 8px; font-size:16px; color:#9a3412;">🎁 我的寒假愿望兑换清单</h3>
+            <div class="reward-print-grid" id="hb-print-rewards"></div>
+
+            <div class="sheet-footer" style="margin-top:26px;">
+              <span>小达人签字承诺：______________</span>
+              <span>家长监督签字：______________</span>
+              <span>累计获得星星：______ ⭐</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <div class="demo-banner" id="demo-banner">
+    <span>🎬 自动演示模式运行中（适合 10 秒录屏）</span>
+    <button class="btn btn-soft btn-sm" onclick="stopDemoMode()">停止</button>
+  </div>
+
+  <script>
+    // ==================== 卖家可自定义配置 ====================
+    const ACCESS_CONFIG = {
+      enableOnHttps: true,
+      validHashes: new Set(["4rrncc","19ia45q","ug5fh6","ai4m0","98d0oa","1jhqcwb","1geqsl0","byaqmf","tknyvx","k9m3xa","1ncfzlm","17vuyj4","1lq13r5","1n2349z","1l2dvwi","lwgm7l","1gestds","1mj6o5m","12z78gt","okelmr","10riobt","1nril79","1417ezp","6q6ozx","1f63xpa","191hcpn","tktiq7","98ts4s","4ehn76","rwyy21","18jpqi2","1evrt7m","ey65iw","1yc8efs","ywhv7w","1gr9asf","1ooph4","cp8pu5","1ansvb1","fqseen","mnq62a","12pzh1","ydentj","iiopn4","1u43ufn","9vk475","1koz4n0","1g2o717","1bp659e","utnje7","qtv4cx","y03max","1gx6g7q","e9n0ry","lwl3wb","1vfk733","1ae9yrw","1wlfk0w","tdd8t8","91qrb8","1es8lbo","7yo0hm","1oit1l1","1h94tdp","wueq3j","1fizq2d","10sexc2","1nljk11","dcfgv7","ztwgfq","vmbdk3","1pqb2b4","lwbhc4","i3xvgb","1elz8eu","o42ydr","xlvzl1","1qd915l","13pcejl","gshobl","lsker9","1nvmjbu","eta3uv","k9bslm","z5wjiq","1e4ngyx","mt8d39","1m4kook","nntv6p","1schzrz","ikm7sh","1pej4s3","1prvxq5","1ael13b","1e5ga3d","nkrs48","1b8bkhc","15rbqkz","f612lt","swjo7l","log1nt","fe8rg0","ok7vnc","132kmvx","191ast0","196q48v","1hnhjow","78nnvs","kf703l","qa7hyk","f9dz0w","cp4o9e","1tjs7l","q6pics","1m0d5ic","1vbphss","1wpsx1r","1i088go","ru9tz8","xuhz7","18yv6c2","1fjt40","1qpl337","sdbpxp","vsixcl","19oujx0","zfjsjy","1ofht22","ecnkjf","11i32l8","10q4uby","161zxy2","f3xltw","1dd008l","1lx8vgx","ibn0fb","r2t2tz","1lg14ry","1hpk39r","k504fx","6sj5fe","d5i3uk","f488o1","1c009zm","1vieeqx","vto5vw","a0a3sm","1flsycz","1rwoppu","lp2qsz","1no408t","1rryyil","s01yvs","563ra9","1hqwe4s","m4z3yy","1ygu915","1ce670r","5fp024","1tqe63u","1lmeydk","ojil77","1mkaxml","td4ng7","zpbmzm","14nndkt","1x1j0qm","7sqi28","9wuzdf","htv9t1","1wi8zv8","1db5sy9","1rxwebh","1bdrikl","1ptxlnm","1qibpe0","8hchha","qhvivn","cg4797","1e3deku","kiaxi9","1647xw","1stecsd","77w0r3","194u6vb","1bs3j2i","9z383j","5e5vky","1ks2fx9","wwtp3p","12g9ph4","1g3xnn0","g1s52a","fiojo4","ko7iwp","zgn7wg","18wyvsd","1fr8lim","f5rb66","12b7rx7"])
+    };
+    function hashAccessCode(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
+    function isValidCode(code) {
+      return ACCESS_CONFIG.validHashes.has(hashAccessCode(code));
+    }
+
+    const ACCESS_KEY = 'wsk_unlocked_v2';
+    const STORAGE_KEY = 'winter_study_kit_v2';
+
+    // ==================== 内置古诗与生字大字库 ====================
+    const COPYBOOK_LIBRARY = {
+      poem_jys:   { title: "《静夜思》唐·李白 练字描红纸", layout: "poem", text: "床前明月光，疑是地上霜。\n举头望明月，低头思故乡。" },
+      poem_cx:    { title: "《春晓》唐·孟浩然 练字描红纸", layout: "poem", text: "春眠不觉晓，处处闻啼鸟。\n夜来风雨声，花落知多少。" },
+      poem_ye:    { title: "《咏鹅》唐·骆宾王 练字描红纸", layout: "poem", text: "鹅鹅鹅，曲项向天歌。\n白毛浮绿水，红掌拨清波。" },
+      poem_jn:    { title: "《江南》汉乐府 练字描红纸", layout: "poem", text: "江南可采莲，莲叶何田田。\n鱼戏莲叶间，鱼戏莲叶东，鱼戏莲叶西，鱼戏莲叶南，鱼戏莲叶北。" },
+      poem_hua:   { title: "《画》唐·王维 练字描红纸", layout: "poem", text: "远看山有色，近听水无声。\n春去花还在，人来鸟不惊。" },
+      poem_mn:    { title: "《悯农》唐·李绅 练字描红纸", layout: "poem", text: "锄禾日当午，汗滴禾下土。\n谁知盘中餐，粒粒皆辛苦。" },
+      poem_feng:  { title: "《风》唐·李峤 练字描红纸", layout: "poem", text: "解落三秋叶，能开二月花。\n过江千尺浪，入竹万竿斜。" },
+      poem_xc:    { title: "《小池》宋·杨万里 练字描红纸", layout: "poem", text: "泉眼无声惜细流，树阴照水爱晴柔。\n小荷才露尖尖角，早有蜻蜓立上头。" },
+      poem_cs:    { title: "《池上》唐·白居易 练字描红纸", layout: "poem", text: "小娃撑小艇，偷采白莲回。\n不解藏踪迹，浮萍一道开。" },
+      poem_sj:    { title: "《所见》清·袁枚 练字描红纸", layout: "poem", text: "牧童骑黄牛，歌声振林樾。\n意欲捕鸣蝉，忽然闭口立。" },
+      poem_dgql:  { title: "《登鹳雀楼》唐·王之涣 练字描红纸", layout: "poem", text: "白日依山尽，黄河入海流。\n欲穷千里目，更上一层楼。" },
+      poem_wls:   { title: "《望庐山瀑布》唐·李白 练字描红纸", layout: "poem", text: "日照香炉生紫烟，遥看瀑布挂前川。\n飞流直下三千尺，疑是银河落九天。" },
+      poem_yl:    { title: "《咏柳》唐·贺知章 练字描红纸", layout: "poem", text: "碧玉妆成一树高，万条垂下绿丝绦。\n不知细叶谁裁出，二月春风似剪刀。" },
+      poem_cj:    { title: "《村居》清·高鼎 练字描红纸", layout: "poem", text: "草长莺飞二月天，拂堤杨柳醉春烟。\n儿童散学归来早，忙趁东风放纸鸢。" },
+      poem_jj:    { title: "《绝句》唐·杜甫 练字描红纸", layout: "poem", text: "两个黄鹂鸣翠柳，一行白鹭上青天。\n窗含西岭千秋雪，门泊东吴万里船。" },
+      poem_jx:    { title: "《江雪》唐·柳宗元 练字描红纸", layout: "poem", text: "千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。" },
+      poem_mh:    { title: "《梅花》宋·王安石 练字描红纸", layout: "poem", text: "墙角数枝梅，凌寒独自开。\n遥知不是雪，为有暗香来。" },
+      poem_xyz:   { title: "《寻隐者不遇》唐·贾岛 练字描红纸", layout: "poem", text: "松下问童子，言师采药去。\n只在此山中，云深不知处。" },
+      poem_sx:    { title: "《山行》唐·杜牧 练字描红纸", layout: "poem", text: "远上寒山石径斜，白云生处有人家。\n停车坐爱枫林晚，霜叶红于二月花。" },
+      poem_qm:    { title: "《清明》唐·杜牧 练字描红纸", layout: "poem", text: "清明时节雨纷纷，路上行人欲断魂。\n借问酒家何处有，牧童遥指杏花村。" },
+      poem_yzy:   { title: "《游子吟》唐·孟郊 练字描红纸", layout: "poem", text: "慈母手中线，游子身上衣。\n临行密密缝，意恐迟迟归。\n谁言寸草心，报得三春晖。" },
+      poem_zwl:   { title: "《赠汪伦》唐·李白 练字描红纸", layout: "poem", text: "李白乘舟将欲行，忽闻岸上踏歌声。\n桃花潭水深千尺，不及汪伦送我情。" },
+      poem_zfbdc: { title: "《早发白帝城》唐·李白 练字描红纸", layout: "poem", text: "朝辞白帝彩云间，千里江陵一日还。\n两岸猿声啼不住，轻舟已过万重山。" },
+      poem_wtms:  { title: "《望天门山》唐·李白 练字描红纸", layout: "poem", text: "天门中断楚江开，碧水东流至此回。\n两岸青山相对出，孤帆一片日边来。" },
+      poem_yhscq: { title: "《饮湖上初晴后雨》宋·苏轼 练字描红纸", layout: "poem", text: "水光潋滟晴方好，山色空蒙雨亦奇。\n欲把西湖比西子，淡妆浓抹总相宜。" },
+      poem_zljw:  { title: "《赠刘景文》宋·苏轼 练字描红纸", layout: "poem", text: "荷尽已无擎雨盖，菊残犹有傲霜枝。\n一年好景君须记，最是橙黄橘绿时。" },
+      poem_yr:    { title: "《元日》宋·王安石 练字描红纸", layout: "poem", text: "爆竹声中一岁除，春风送暖入屠苏。\n千门万户曈曈日，总把新桃换旧符。" },
+      poem_hxos:  { title: "《回乡偶书》唐·贺知章 练字描红纸", layout: "poem", text: "少小离家老大回，乡音无改鬓毛衰。\n儿童相见不相识，笑问客从何处来。" },
+      poem_jyjr:  { title: "《九月九日忆山东兄弟》唐·王维 练字描红纸", layout: "poem", text: "独在异乡为异客，每逢佳节倍思亲。\n遥知兄弟登高处，遍插茱萸少一人。" },
+      poem_frl:   { title: "《芙蓉楼送辛渐》唐·王昌龄 练字描红纸", layout: "poem", text: "寒雨连江夜入吴，平明送客楚山孤。\n洛阳亲友如相问，一片冰心在玉壶。" },
+      poem_tcs:   { title: "《题西林壁》宋·苏轼 练字描红纸", layout: "poem", text: "横看成岭侧成峰，远近高低各不同。\n不识庐山真面目，只缘身在此山中。" },
+      poem_cc:    { title: "《出塞》唐·王昌龄 练字描红纸", layout: "poem", text: "秦时明月汉时关，万里长征人未还。\n但使龙城飞将在，不教胡马度阴山。" },
+      grade1:     { title: "一年级高频易错生字描红纸（24字）", layout: "single", text: "春秋冬风雪花飞入姓什么双国王方青清晴情请生字左右" },
+      grade2:     { title: "二年级高频易错生字描红纸（24字）", layout: "single", text: "宽顶肚皮孩跳变极片傍海带给法如脚它娃她毛更知知识" },
+      grade3:     { title: "三年级高频易错生字描红纸（24字）", layout: "single", text: "晨绒球汉艳服装扮读静停粗影落荒笛舞狂罚假互所够猜" },
+      grade4:     { title: "四年级高频易错生字描红纸（24字）", layout: "single", text: "潮据堤阔盼滚顿逐渐堵犹崩震霎余鹅卵坑洼填庄稼俗跃" },
+      grade5:     { title: "五年级高频易错生字描红纸（24字）", layout: "single", text: "宜鹤嫌朱嵌框匣哨恩韵亩播浇吩咐亭榨慕矮谈懂兰箩婆" },
+      grade6:     { title: "六年级高频易错生字描红纸（24字）", layout: "single", text: "毯陈裳虹蹄腐稍微笑缀窥幽雅案拙薄糊蕾襟恍怨德鹊蝉" },
+      cy_spring:  { title: "写景春色四字成语描红纸（10个）", layout: "poem", text: "春暖花开，鸟语花香，万紫千红，草长莺飞，春意盎然。\n风和日丽，百花齐放，绿树成荫，山清水秀，世外桃源。" },
+      cy_study:   { title: "勤奋好学四字成语描红纸（10个）", layout: "poem", text: "专心致志，勤学苦练，废寝忘食，悬梁刺股，囊萤映雪。\n凿壁偷光，水滴石穿，持之以恒，锲而不舍，博学多才。" },
+      cy_fable:   { title: "寓言故事四字成语描红纸（10个）", layout: "poem", text: "画龙点睛，精卫填海，卧薪尝胆，刻舟求剑，掩耳盗铃。\n守株待兔，亡羊补牢，拔苗助长，井底之蛙，狐假虎威。" },
+      cy_virtue:  { title: "人物品质四字成语描红纸（10个）", layout: "poem", text: "诚实守信，拾金不昧，助人为乐，大公无私，舍己为人。\n谦虚谨慎，不骄不躁，尊老爱幼，团结友爱，自强不息。" },
+      szj:        { title: "《三字经》经典节选描红纸", layout: "poem", text: "人之初，性本善，性相近，习相远。\n苟不教，性乃迁，教之道，贵以专。\n玉不琢，不成器，人不学，不知义。" },
+      dzg:        { title: "《弟子规》总叙与入则孝描红纸", layout: "poem", text: "弟子规，圣人训，首孝悌，次谨信。\n泛爱众，而亲仁，有余力，则学文。\n父母呼，应勿缓，父母命，行勿懒。" },
+      qzw:        { title: "《千字文》开篇描红纸", layout: "poem", text: "天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。\n寒来暑往，秋收冬藏。闰余成岁，律吕调阳。" },
+      slqm:       { title: "《声律启蒙》一东节选描红纸", layout: "poem", text: "云对雨，雪对风，晚照对晴空。\n来鸿对去燕，宿鸟对鸣虫。\n三尺剑，六钧弓，岭北对江东。" }
+    };
+
+    let currentTab = 'copybook';
+    let currentHabitMode = 'interactive';
+    let mathQuestions = [];
+    let demoTimer = null;
+    let customFontFamilyName = '';
+
+    const defaultHabitState = {
+      childName: '陈思源',
+      stars: 12,
+      tasks: [
+        { id: 't1', emoji: '🧮', name: '完成每日口算 1 页', pts: 2, done: false },
+        { id: 't2', emoji: '✍️', name: '认真练字描红 15 分钟', pts: 2, done: false },
+        { id: 't3', emoji: '📖', name: '课外阅读 30 分钟', pts: 3, done: false },
+        { id: 't4', emoji: '🏃', name: '跳绳 / 户外运动 20 分钟', pts: 2, done: false },
+        { id: 't5', emoji: '🧹', name: '自己整理书桌和玩具', pts: 1, done: false },
+        { id: 't6', emoji: '🌙', name: '晚上 9:30 前按时睡觉', pts: 2, done: false }
+      ],
+      rewards: [
+        { id: 'r1', emoji: '📺', name: '看动画片 20 分钟', cost: 5 },
+        { id: 'r2', emoji: '🍦', name: '吃一次冰淇淋 / 炸鸡', cost: 15 },
+        { id: 'r3', emoji: '🎁', name: '自选一本绘本或小玩具', cost: 30 },
+        { id: 'r4', emoji: '🎢', name: '周末去游乐场 / 动物园', cost: 50 }
+      ],
+      logs: [
+        { time: '初始化', text: '欢迎使用自律积分银行！完成任务赚星星吧', delta: '+12⭐' }
+      ]
+    };
+
+    let habitState = loadHabitState();
+
+    // ==================== ACCESS GATE ====================
+    const DEVICE_ID_KEY = "wsk_device_id_v2";
+    function getDeviceId() {
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return "dev_fallback_" + Date.now().toString(36);
+      }
+    }
+
+    async function validateCodeRemoteOrLocal(code) {
+      const deviceId = getDeviceId();
+      try {
+        const res = await fetch("/api/verify-code", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code, deviceId })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          return data;
+        }
+        if (res.status === 404) {
+          // Static-only fallback if functions not deployed yet
+          return isValidCode(code)
+            ? { ok: true, message: "🎉 解锁成功！欢迎永久使用" }
+            : { ok: false, message: "卡密无效，请检查是否输入正确或联系卖家" };
+        }
+        return { ok: false, message: "云端校验服务繁忙，请稍后重试" };
+      } catch (e) {
+        return isValidCode(code)
+          ? { ok: true, message: "🎉 解锁成功！欢迎永久使用" }
+          : { ok: false, message: "网络异常或卡密无效，请检查后重试" };
+      }
+    }
+
+    async function initAccessGate() {
+      const params = new URLSearchParams(window.location.search);
+      const isHttpsProd = window.location.protocol === "https:" && !["localhost", "127.0.0.1"].includes(window.location.hostname);
+      if (!ACCESS_CONFIG.enableOnHttps || !isHttpsProd || params.get("demo") === "1") return;
+
+      try {
+        if (localStorage.getItem(ACCESS_KEY) === "1") return;
+      } catch (e) {}
+
+      const urlCode = (params.get("code") || "").trim().toUpperCase();
+      if (urlCode) {
+        const result = await validateCodeRemoteOrLocal(urlCode);
+        if (result.ok) {
+          try { localStorage.setItem(ACCESS_KEY, "1"); } catch (e) {}
+          showToast(result.message || "🎉 解锁成功！");
+          return;
+        } else {
+          document.getElementById("gate-code-input").value = urlCode;
+          document.getElementById("gate-err").textContent = result.message || "卡密无效";
+        }
+      }
+      document.getElementById("access-gate").classList.remove("hidden");
+    }
+
+    async function verifyAccessCode() {
+      const inputEl = document.getElementById("gate-code-input");
+      const err = document.getElementById("gate-err");
+      const btn = document.querySelector("#access-gate .btn-primary");
+      const code = inputEl.value.trim().toUpperCase();
+      if (!code) {
+        err.textContent = "请输入 9 位专属卡密";
+        return;
+      }
+      err.textContent = "";
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ 正在云端验证绑定..."; }
+      const result = await validateCodeRemoteOrLocal(code);
+      if (btn) { btn.disabled = false; btn.textContent = "🔓 立即解锁永久使用"; }
+
+      if (result.ok) {
+        try { localStorage.setItem(ACCESS_KEY, "1"); } catch (e) {}
+        document.getElementById("access-gate").classList.add("hidden");
+        showToast(result.message || "🎉 解锁成功！欢迎永久使用");
+      } else {
+        err.textContent = result.message || "卡密不正确，请检查是否有多余空格";
+      }
+    }
+
+    // ==================== STORAGE & BACKUP ====================
+    function loadHabitState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultHabitState));
+    }
+
+    function saveHabitState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(habitState)); } catch (e) {}
+    }
+
+    function encodeUTF8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    function decodeUTF8Base64(b64) {
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function exportProgressCode() {
+      const code = 'WSK2:' + encodeUTF8Base64(JSON.stringify(habitState));
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast('✅ 存档码已复制！快发到微信收藏防丢吧');
+      } catch (e) {
+        window.prompt('请长按或按 Ctrl+C 复制下方存档码保存到微信：', code);
+      }
+    }
+
+    function importProgressCode() {
+      const raw = window.prompt('请粘贴之前备份的存档码（以 WSK2: 开头）：');
+      if (!raw) return;
+      try {
+        const trimmed = raw.trim();
+        const payload = trimmed.startsWith('WSK2:') ? trimmed.slice(5) : trimmed;
+        const parsed = JSON.parse(decodeUTF8Base64(payload));
+        if (!parsed || !Array.isArray(parsed.tasks)) throw new Error('invalid');
+        habitState = parsed;
+        saveHabitState();
+        renderHabitInteractive();
+        renderHabitPrintSheet();
+        showToast('🎉 进度恢复成功！星星和任务已同步');
+      } catch (e) {
+        showToast('❌ 存档码格式不正确，请确认完整粘贴');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function playChime(freq = 660) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.5, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== 'tab-' + tab);
+      });
+    }
+
+    function handlePrintCurrent() {
+      if (currentTab === 'habit' && currentHabitMode === 'interactive') {
+        switchHabitMode('print');
+        setTimeout(() => window.print(), 120);
+      } else {
+        window.print();
+      }
+    }
+
+    // ==================== TAB 1: COPYBOOK & FONTS ====================
+    function applyCopyFont() {
+      const val = document.getElementById('cb-font').value;
+      const root = document.documentElement;
+      if (val === 'wenkai') {
+        root.style.setProperty('--active-copy-font', '"LXGW WenKai Screen", "LXGW WenKai", "KaiTi", "STKaiti", "楷体", serif');
+      } else if (val === 'mashanzheng') {
+        root.style.setProperty('--active-copy-font', '"Ma Shan Zheng", "KaiTi", "STKaiti", "楷体", serif');
+      } else if (val === 'syskaiti') {
+        root.style.setProperty('--active-copy-font', '"KaiTi", "STKaiti", "Kaiti SC", "BiauKai", "DFKai-SB", "楷体", serif');
+      } else if (val === 'custom' && customFontFamilyName) {
+        root.style.setProperty('--active-copy-font', `"${customFontFamilyName}", "LXGW WenKai Screen", serif`);
+      }
+    }
+
+    async function loadLocalFont(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        customFontFamilyName = 'UserCustomFont_' + Date.now();
+        const fontFace = new FontFace(customFontFamilyName, buf);
+        await fontFace.load();
+        document.fonts.add(fontFace);
+        const opt = document.getElementById('custom-font-opt');
+        opt.disabled = false;
+        opt.textContent = '已导入：' + file.name.slice(0, 14);
+        document.getElementById('cb-font').value = 'custom';
+        applyCopyFont();
+        showToast('✅ 本地字体导入成功，已立即应用！');
+      } catch (e) {
+        showToast('❌ 字体文件加载失败，请确认是有效的 .ttf / .otf 文件');
+      }
+    }
+
+    function applyLibraryPreset(key) {
+      if (!key || !COPYBOOK_LIBRARY[key]) return;
+      const item = COPYBOOK_LIBRARY[key];
+      document.getElementById('cb-grid').value = 'mi';
+      document.getElementById('cb-layout').value = item.layout;
+      document.getElementById('cb-title').value = item.title;
+      document.getElementById('cb-content').value = item.text;
+      document.getElementById('cb-name-repeat').checked = false;
+      renderCopybook();
+      showToast(`已导入：${item.title}`);
+    }
+
+    function applyCopybookPreset(type) {
+      const name = document.getElementById('cb-name').value.trim() || '陈思源';
+      const contentEl = document.getElementById('cb-content');
+      const gridEl = document.getElementById('cb-grid');
+      const titleEl = document.getElementById('cb-title');
+      const repeatEl = document.getElementById('cb-name-repeat');
+      const layoutEl = document.getElementById('cb-layout');
+      document.getElementById('cb-library').value = '';
+
+      if (type === 'name') {
+        gridEl.value = 'mi';
+        layoutEl.value = 'single';
+        repeatEl.checked = true;
+        titleEl.value = `${name} 专属姓名强化描红字帖`;
+        contentEl.value = `${name}\n一二三四五六七八九十`;
+      } else if (type === 'number') {
+        gridEl.value = 'tian';
+        layoutEl.value = 'single';
+        repeatEl.checked = false;
+        titleEl.value = '数字 0-9 规范书写描红字帖';
+        contentEl.value = '0123456789';
+      } else if (type === 'english') {
+        gridEl.value = 'english';
+        layoutEl.value = 'single';
+        repeatEl.checked = false;
+        titleEl.value = '英文字母 Aa-Zz 四线三格描红纸';
+        contentEl.value = 'Aa Bb Cc Dd Ee Ff Gg\nHh Ii Jj Kk Ll Mm Nn\nOo Pp Qq Rr Ss Tt\nUu Vv Ww Xx Yy Zz';
+      }
+      renderCopybook();
+    }
+
+    function makeGridSVG(type, color) {
+      if (type === 'tian') {
+        return `<svg class="grid-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <rect x="1" y="1" width="98" height="98" fill="none" stroke="${color}" stroke-width="2"/>
+          <line x1="50" y1="0" x2="50" y2="100" stroke="${color}" stroke-width="1" stroke-dasharray="4,3" opacity="0.65"/>
+          <line x1="0" y1="50" x2="100" y2="50" stroke="${color}" stroke-width="1" stroke-dasharray="4,3" opacity="0.65"/>
+        </svg>`;
+      }
+      return `<svg class="grid-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <rect x="1" y="1" width="98" height="98" fill="none" stroke="${color}" stroke-width="2"/>
+        <line x1="50" y1="0" x2="50" y2="100" stroke="${color}" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+        <line x1="0" y1="50" x2="100" y2="50" stroke="${color}" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+        <line x1="0" y1="0" x2="100" y2="100" stroke="${color}" stroke-width="1" stroke-dasharray="4,4" opacity="0.45"/>
+        <line x1="100" y1="0" x2="0" y2="100" stroke="${color}" stroke-width="1" stroke-dasharray="4,4" opacity="0.45"/>
+      </svg>`;
+    }
+
+    function makeEnglishLineSVG(color) {
+      return `<svg class="grid-bg" viewBox="0 0 700 62" preserveAspectRatio="none">
+        <line x1="0" y1="8" x2="700" y2="8" stroke="${color}" stroke-width="1.2" opacity="0.7"/>
+        <line x1="0" y1="24" x2="700" y2="24" stroke="${color}" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.8"/>
+        <line x1="0" y1="42" x2="700" y2="42" stroke="${color}" stroke-width="1.6" opacity="0.95"/>
+        <line x1="0" y1="56" x2="700" y2="56" stroke="${color}" stroke-width="1.2" opacity="0.7"/>
+      </svg>`;
+    }
+
+    function createSheetElement(title, name, grade, pageNum, totalPages) {
+      const sheet = document.createElement("div");
+      sheet.className = "a4-sheet";
+      sheet.innerHTML = `
+        <div class="sheet-header">
+          <h1 class="sheet-title">${title}</h1>
+          <div class="sheet-meta">
+            <span>姓名：<strong>${name}</strong></span>
+            <span>班级：<strong>${grade}</strong></span>
+            <span>日期：<strong>&nbsp;&nbsp;&nbsp;&nbsp;月&nbsp;&nbsp;&nbsp;&nbsp;日</strong></span>
+          </div>
+        </div>
+        <div class="copybook-rows"></div>
+        <div class="sheet-footer">
+          <span>家长评星：☆ ☆ ☆ ☆ ☆　　今日耗时：______ 分钟</span>
+          <span>第 ${pageNum} / ${totalPages} 页 · 每天进步一点点</span>
+        </div>
+      `;
+      return sheet;
+    }
+
+    function renderCopybook() {
+      const name = document.getElementById("cb-name").value.trim() || "小朋友";
+      const grade = document.getElementById("cb-grade").value.trim() || "一年级";
+      const title = document.getElementById("cb-title").value.trim() || "每日练字描红纸";
+      const rawContent = document.getElementById("cb-content").value.trim();
+      const gridType = document.getElementById("cb-grid").value;
+      const layoutMode = document.getElementById("cb-layout").value;
+      const traceStyle = document.getElementById("cb-trace-style").value;
+      const color = document.getElementById("cb-color").value;
+      const traceCount = parseInt(document.getElementById("cb-trace-count").value, 10);
+      const repeatName = document.getElementById("cb-name-repeat").checked;
+      const opacity = 0.34;
+
+      const container = document.getElementById("cb-pages-container");
+      container.innerHTML = "";
+
+      if (gridType === "english") {
+        const lines = rawContent.split(/\n+/).filter(Boolean);
+        const ROWS_PER_PAGE = 11;
+        const totalPages = Math.max(1, Math.ceil(lines.length / ROWS_PER_PAGE));
+        for (let p = 0; p < totalPages; p++) {
+          const sheet = createSheetElement(title, name, grade, p + 1, totalPages);
+          const body = sheet.querySelector(".copybook-rows");
+          const pageLines = lines.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+          for (let r = 0; r < ROWS_PER_PAGE; r++) {
+            const lineText = pageLines[r] || (p === 0 ? lines[r % Math.max(1, lines.length)] : "");
+            const tokens = (lineText || "").split(/\s+/).filter(Boolean);
+            const rowEl = document.createElement("div");
+            rowEl.className = "en-row";
+            rowEl.innerHTML = makeEnglishLineSVG(color);
+            tokens.forEach((tok, idx) => {
+              const span = document.createElement("span");
+              span.className = "en-glyph";
+              span.textContent = tok;
+              span.style.color = idx === 0 ? "#111827" : `rgba(17, 24, 39, ${opacity})`;
+              rowEl.appendChild(span);
+            });
+            body.appendChild(rowEl);
+          }
+          container.appendChild(sheet);
+        }
+        return;
+      }
+
+      const svgHtml = makeGridSVG(gridType, color);
+      const ROWS_PER_PAGE = 12;
+      const allRows = [];
+
+      if (layoutMode === "poem") {
+        // 整篇连排模式：按每行10格切分，每组生成1行范字 + 1行描红 + 1行空白临摹，超12行自动分页绝不截断！
+        const allChars = Array.from(rawContent.replace(/[\s\n\r]/g, ""));
+        for (let i = 0; i < allChars.length; i += 10) {
+          const chunk = allChars.slice(i, i + 10);
+          allRows.push({ kind: "poem", mode: "sample", chars: chunk });
+          allRows.push({ kind: "poem", mode: "trace", chars: chunk });
+          allRows.push({ kind: "poem", mode: "blank", chars: [] });
+        }
+      } else {
+        // 单字精练模式：所有字全部排完，每12行自动换一张新A4纸，绝不截断！
+        if (repeatName && name.length > 0) {
+          const nameChars = Array.from(name.replace(/\s+/g, ""));
+          for (let k = 0; k < 3; k++) allRows.push({ kind: "phrase", text: nameChars });
+        }
+        const cleaned = Array.from(rawContent.replace(/[\s，。！？、；：“”‘’（）()]/g, ""));
+        const seen = new Set();
+        cleaned.forEach(ch => {
+          if (repeatName && name.includes(ch) && !seen.has("skip_" + ch)) {
+            seen.add("skip_" + ch);
+            return;
+          }
+          allRows.push({ kind: "single", char: ch });
+        });
+      }
+
+      const totalPages = Math.max(1, Math.ceil(allRows.length / ROWS_PER_PAGE));
+
+      for (let p = 0; p < totalPages; p++) {
+        const sheet = createSheetElement(title, name, grade, p + 1, totalPages);
+        const body = sheet.querySelector(".copybook-rows");
+        const pageRows = allRows.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+        while (pageRows.length < ROWS_PER_PAGE) pageRows.push({ kind: "empty" });
+
+        pageRows.forEach(item => {
+          const rowEl = document.createElement("div");
+          rowEl.className = "copybook-row";
+
+          for (let c = 0; c < 10; c++) {
+            const cell = document.createElement("div");
+            cell.className = "char-cell";
+            cell.innerHTML = svgHtml;
+
+            const glyph = document.createElement("span");
+            glyph.className = "char-glyph";
+
+            let mode = "blank";
+            if (item.kind === "poem") {
+              const ch = item.chars[c] || "";
+              glyph.textContent = ch;
+              if (ch && item.mode !== "blank") mode = item.mode;
+            } else if (item.kind === "phrase") {
+              const len = item.text.length;
+              glyph.textContent = item.text[c % len];
+              if (c < len) mode = "sample";
+              else if (c < Math.min(10, Math.max(traceCount, len * 2))) mode = "trace";
+            } else if (item.kind === "single") {
+              glyph.textContent = item.char;
+              if (c === 0) mode = "sample";
+              else if (c < traceCount) mode = "trace";
+            }
+
+            if (mode === "sample") {
+              glyph.classList.add("sample");
+            } else if (mode === "trace") {
+              if (traceStyle === "hollow") glyph.classList.add("trace-hollow");
+              else glyph.style.color = `rgba(17, 24, 39, ${opacity})`;
+            } else {
+              glyph.classList.add("blank");
+            }
+
+            cell.appendChild(glyph);
+            rowEl.appendChild(cell);
+          }
+          body.appendChild(rowEl);
+        });
+
+        container.appendChild(sheet);
+      }
+    }
+
+    // ==================== TAB 2: MATH GENERATOR ====================
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function createOneMathQuestion(level, allowBlank) {
+      let expr = '', ans = 0;
+      const isBlank = allowBlank && Math.random() < 0.35;
+
+      if (level === 'k') {
+        if (Math.random() < 0.55) {
+          const a = randInt(1, 9), b = randInt(1, 10 - a);
+          ans = a + b;
+          expr = isBlank ? `${a} + (   ) = ${ans}` : `${a} + ${b} =`;
+          if (isBlank) ans = b;
+        } else {
+          const a = randInt(2, 10), b = randInt(1, a - 1);
+          ans = a - b;
+          expr = isBlank ? `${a} - (   ) = ${ans}` : `${a} - ${b} =`;
+          if (isBlank) ans = b;
+        }
+      } else if (level === 'g1') {
+        if (Math.random() < 0.5) {
+          const a = randInt(3, 15), b = randInt(2, 20 - a);
+          ans = a + b;
+          expr = isBlank ? `${a} + (   ) = ${ans}` : `${a} + ${b} =`;
+          if (isBlank) ans = b;
+        } else {
+          const a = randInt(11, 20), b = randInt(2, 9);
+          ans = a - b;
+          expr = isBlank ? `${a} - (   ) = ${ans}` : `${a} - ${b} =`;
+          if (isBlank) ans = b;
+        }
+      } else if (level === 'g2') {
+        const mode = randInt(1, 4);
+        if (mode === 1) {
+          const a = randInt(12, 75), b = randInt(8, 99 - a);
+          ans = a + b;
+          expr = isBlank ? `${a} + (   ) = ${ans}` : `${a} + ${b} =`;
+          if (isBlank) ans = b;
+        } else if (mode === 2) {
+          const a = randInt(25, 99), b = randInt(7, a - 5);
+          ans = a - b;
+          expr = isBlank ? `${a} - (   ) = ${ans}` : `${a} - ${b} =`;
+          if (isBlank) ans = b;
+        } else if (mode === 3) {
+          const a = randInt(2, 9), b = randInt(2, 9);
+          ans = a * b;
+          expr = isBlank ? `${a} × (   ) = ${ans}` : `${a} × ${b} =`;
+          if (isBlank) ans = b;
+        } else {
+          const b = randInt(2, 9), q = randInt(2, 9);
+          ans = q;
+          expr = `${b * q} ÷ ${b} =`;
+        }
+      } else if (level === 'g3') {
+        const mode = randInt(1, 3);
+        if (mode === 1) {
+          const a = randInt(12, 98), b = randInt(2, 9);
+          ans = a * b;
+          expr = `${a} × ${b} =`;
+        } else if (mode === 2) {
+          const a = randInt(3, 9), b = randInt(3, 9), c = randInt(5, 45);
+          ans = a * b + c;
+          expr = `${a} × ${b} + ${c} =`;
+        } else {
+          const b = randInt(2, 9), q = randInt(11, 45);
+          ans = q;
+          expr = `${b * q} ÷ ${b} =`;
+        }
+      } else {
+        const mode = randInt(1, 3);
+        if (mode === 1) {
+          const a = randInt(120, 480), b = randInt(80, 390);
+          ans = a + b;
+          expr = `${a} + ${b} =`;
+        } else if (mode === 2) {
+          const a = randInt(15, 65), b = randInt(12, 48), c = randInt(2, 6);
+          ans = (a + b) * c;
+          expr = `(${a} + ${b}) × ${c} =`;
+        } else {
+          const b = randInt(11, 25), q = randInt(4, 18);
+          ans = q;
+          expr = `${b * q} ÷ ${b} =`;
+        }
+      }
+      return { expr, ans };
+    }
+
+    function generateMath() {
+      const level = document.getElementById('m-level').value;
+      const count = parseInt(document.getElementById('m-count').value, 10);
+      const allowBlank = document.getElementById('m-blank').checked;
+      const used = new Set();
+      mathQuestions = [];
+      let safety = 0;
+      while (mathQuestions.length < count && safety < count * 20) {
+        safety++;
+        const q = createOneMathQuestion(level, allowBlank);
+        if (!used.has(q.expr)) {
+          used.add(q.expr);
+          mathQuestions.push(q);
+        }
+      }
+      renderMath();
+    }
+
+    function renderMathMeta() {
+      document.getElementById('m-sheet-name').textContent = document.getElementById('m-name').value.trim() || '小朋友';
+      document.getElementById('m-sheet-title').textContent = document.getElementById('m-title').value.trim() || '寒假每日口算训练';
+    }
+
+    function renderMath() {
+      renderMathMeta();
+      const cols = parseInt(document.getElementById('m-cols').value, 10);
+      const showAns = document.getElementById('m-show-ans').checked;
+      const body = document.getElementById('m-sheet-body');
+      body.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      body.innerHTML = '';
+      mathQuestions.forEach((q, idx) => {
+        const item = document.createElement('div');
+        item.className = 'math-item';
+        item.style.fontSize = cols === 2 ? '22px' : cols === 3 ? '19px' : '16px';
+        const ansHtml = showAns ? `<span class="math-ans">${q.ans}</span>` : '';
+        item.innerHTML = `<span class="math-idx">${idx + 1}.</span><span class="math-expr">${q.expr} ${ansHtml}</span>`;
+        body.appendChild(item);
+      });
+    }
+
+    function toggleMathAns() {
+      const cb = document.getElementById('m-show-ans');
+      cb.checked = !cb.checked;
+      renderMath();
+    }
+
+    // ==================== TAB 3: HABIT & STAR BANK ====================
+    function switchHabitMode(mode) {
+      currentHabitMode = mode;
+      document.getElementById('habit-interactive-view').classList.toggle('hidden', mode !== 'interactive');
+      document.getElementById('habit-print-view').classList.toggle('hidden', mode !== 'print');
+      document.getElementById('btn-habit-interactive').className = mode === 'interactive' ? 'btn btn-primary' : 'btn btn-secondary';
+      document.getElementById('btn-habit-print').className = mode === 'print' ? 'btn btn-primary' : 'btn btn-secondary';
+      if (mode === 'print') renderHabitPrintSheet();
+    }
+
+    function updateHabitChild(val) {
+      habitState.childName = val.trim() || '小朋友';
+      saveHabitState();
+      renderHabitInteractive();
+      renderHabitPrintSheet();
+    }
+
+    function toggleTaskDone(id) {
+      const task = habitState.tasks.find(t => t.id === id);
+      if (!task) return;
+      const now = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+      if (!task.done) {
+        task.done = true;
+        habitState.stars += task.pts;
+        habitState.logs.unshift({ time: now, text: `完成「${task.name}」`, delta: `+${task.pts}⭐` });
+        playChime(740);
+        showToast(`太棒了！获得 +${task.pts} 颗小星星 ⭐`);
+      } else {
+        task.done = false;
+        habitState.stars = Math.max(0, habitState.stars - task.pts);
+        habitState.logs.unshift({ time: now, text: `撤销「${task.name}」`, delta: `-${task.pts}⭐` });
+      }
+      habitState.logs = habitState.logs.slice(0, 20);
+      saveHabitState();
+      renderHabitInteractive();
+    }
+
+    function redeemReward(id) {
+      const reward = habitState.rewards.find(r => r.id === id);
+      if (!reward) return;
+      if (habitState.stars < reward.cost) {
+        showToast(`星星还差 ${reward.cost - habitState.stars} 颗哦，继续加油！`);
+        return;
+      }
+      const now = new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+      habitState.stars -= reward.cost;
+      habitState.logs.unshift({ time: now, text: `兑换奖励「${reward.name}」`, delta: `-${reward.cost}⭐` });
+      habitState.logs = habitState.logs.slice(0, 20);
+      playChime(880);
+      showToast(`🎉 兑换成功：${reward.name}！`);
+      saveHabitState();
+      renderHabitInteractive();
+    }
+
+    function addHabitTask() {
+      const nameEl = document.getElementById('new-task-name');
+      const ptsEl = document.getElementById('new-task-pts');
+      const name = nameEl.value.trim();
+      const pts = Math.max(1, parseInt(ptsEl.value, 10) || 2);
+      if (!name) return;
+      habitState.tasks.push({ id: 't_' + Date.now(), emoji: '🌟', name, pts, done: false });
+      nameEl.value = '';
+      saveHabitState();
+      renderHabitInteractive();
+      renderHabitPrintSheet();
+      showToast('已添加新任务！');
+    }
+
+    function removeHabitTask(id) {
+      habitState.tasks = habitState.tasks.filter(t => t.id !== id);
+      saveHabitState();
+      renderHabitInteractive();
+      renderHabitPrintSheet();
+    }
+
+    function addHabitReward() {
+      const nameEl = document.getElementById('new-reward-name');
+      const costEl = document.getElementById('new-reward-cost');
+      const name = nameEl.value.trim();
+      const cost = Math.max(1, parseInt(costEl.value, 10) || 15);
+      if (!name) return;
+      habitState.rewards.push({ id: 'r_' + Date.now(), emoji: '🎁', name, cost });
+      nameEl.value = '';
+      saveHabitState();
+      renderHabitInteractive();
+      renderHabitPrintSheet();
+      showToast('已添加新愿望奖励！');
+    }
+
+    function resetTodayChecks() {
+      habitState.tasks.forEach(t => (t.done = false));
+      saveHabitState();
+      renderHabitInteractive();
+      showToast('🌅 新的一天开始啦，星星余额已保留！');
+    }
+
+    function restoreDefaultTasks() {
+      if (!window.confirm('确认恢复默认的 6 个寒假任务和 4 个愿望奖励吗？（当前已攒的星星数量会保留！）')) return;
+      habitState.tasks = JSON.parse(JSON.stringify(defaultHabitState.tasks));
+      habitState.rewards = JSON.parse(JSON.stringify(defaultHabitState.rewards));
+      saveHabitState();
+      renderHabitInteractive();
+      renderHabitPrintSheet();
+      showToast('🔄 已恢复默认任务与奖励列表！');
+    }
+
+    function renderHabitInteractive() {
+      document.getElementById('hb-child-label').textContent = habitState.childName;
+      document.getElementById('hb-child-input').value = habitState.childName;
+      document.getElementById('hb-star-total').textContent = habitState.stars;
+
+      const doneCount = habitState.tasks.filter(t => t.done).length;
+      document.getElementById('hb-progress-badge').textContent = `今日 ${doneCount} / ${habitState.tasks.length}`;
+
+      const taskList = document.getElementById('hb-task-list');
+      taskList.innerHTML = '';
+      habitState.tasks.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'task-card' + (t.done ? ' done-today' : '');
+        card.innerHTML = `
+          <div class="task-info">
+            <span class="task-emoji">${t.emoji}</span>
+            <div>
+              <div class="task-name">${t.name}</div>
+              <div class="task-pts">奖励 +${t.pts} ⭐</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn ${t.done ? 'btn-success' : 'btn-primary'} btn-sm" onclick="toggleTaskDone('${t.id}')">
+              ${t.done ? '✅ 已完成' : '打卡 +⭐'}
+            </button>
+            <button class="btn btn-secondary btn-sm" title="删除任务" onclick="removeHabitTask('${t.id}')">✕</button>
+          </div>
+        `;
+        taskList.appendChild(card);
+      });
+
+      const rewardList = document.getElementById('hb-reward-list');
+      rewardList.innerHTML = '';
+      habitState.rewards.forEach(r => {
+        const canAfford = habitState.stars >= r.cost;
+        const card = document.createElement('div');
+        card.className = 'reward-card';
+        card.innerHTML = `
+          <div class="task-info">
+            <span class="task-emoji">${r.emoji}</span>
+            <div>
+              <div class="task-name">${r.name}</div>
+              <div class="task-pts">需要 ${r.cost} ⭐</div>
+            </div>
+          </div>
+          <button class="btn ${canAfford ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="redeemReward('${r.id}')">
+            ${canAfford ? '🎁 立即兑换' : '星星不足'}
+          </button>
+        `;
+        rewardList.appendChild(card);
+      });
+
+      const logList = document.getElementById('hb-log-list');
+      logList.innerHTML = '<div style="font-weight:700; margin-bottom:4px; color:#334155;">📜 最近积分记录</div>';
+      habitState.logs.forEach(l => {
+        const row = document.createElement('div');
+        row.className = 'log-item';
+        row.innerHTML = `<span>[${l.time}] ${l.text}</span><strong>${l.delta}</strong>`;
+        logList.appendChild(row);
+      });
+    }
+
+    function renderHabitPrintSheet() {
+      document.getElementById('hb-print-name').textContent = habitState.childName;
+      const table = document.getElementById('hb-print-table');
+      let headHtml = '<thead><tr><th style="width:170px;">每日自律任务</th>';
+      for (let d = 1; d <= 21; d++) headHtml += `<th>${d}</th>`;
+      headHtml += '</tr></thead>';
+
+      let bodyHtml = '<tbody>';
+      habitState.tasks.forEach(t => {
+        bodyHtml += `<tr><td class="task-col">${t.emoji} ${t.name} <span style="color:#d97706;">(+${t.pts}⭐)</span></td>`;
+        for (let d = 1; d <= 21; d++) bodyHtml += '<td></td>';
+        bodyHtml += '</tr>';
+      });
+      bodyHtml += '</tbody>';
+      table.innerHTML = headHtml + bodyHtml;
+
+      const rewardGrid = document.getElementById('hb-print-rewards');
+      rewardGrid.innerHTML = '';
+      habitState.rewards.forEach(r => {
+        const box = document.createElement('div');
+        box.className = 'reward-print-box';
+        box.innerHTML = `<span>${r.emoji} ${r.name}</span><span style="color:#ea580c;">需 ${r.cost} ⭐</span>`;
+        rewardGrid.appendChild(box);
+      });
+    }
+
+    // ==================== DEMO MODE (Shift+D or ?demo=1) ====================
+    function startDemoMode() {
+      stopDemoMode();
+      document.getElementById('demo-banner').classList.add('active');
+      const steps = [
+        () => { switchTab('copybook'); document.getElementById('cb-name').value = '林小宝'; document.getElementById('cb-trace-style').value = 'solid'; applyCopybookPreset('name'); },
+        () => { applyLibraryPreset('poem_jys'); },
+        () => { document.getElementById('cb-font').value = 'mashanzheng'; applyCopyFont(); applyLibraryPreset('poem_wls'); },
+        () => { document.getElementById('cb-font').value = 'wenkai'; applyCopyFont(); switchTab('math'); document.getElementById('m-level').value = 'g1'; generateMath(); },
+        () => { document.getElementById('m-show-ans').checked = true; renderMath(); },
+        () => { document.getElementById('m-show-ans').checked = false; switchTab('habit'); switchHabitMode('interactive'); },
+        () => { const first = habitState.tasks.find(t => !t.done); if (first) toggleTaskDone(first.id); },
+        () => { switchHabitMode('print'); }
+      ];
+      let idx = 0;
+      steps[0]();
+      demoTimer = setInterval(() => {
+        idx = (idx + 1) % steps.length;
+        steps[idx]();
+      }, 2200);
+    }
+
+    function stopDemoMode() {
+      if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+      document.getElementById('demo-banner').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+        if (demoTimer) stopDemoMode();
+        else startDemoMode();
+      }
+    });
+
+    // ==================== INIT ====================
+    initAccessGate();
+    applyCopyFont();
+    renderCopybook();
+    generateMath();
+    renderHabitInteractive();
+    renderHabitPrintSheet();
+
+    if (new URLSearchParams(window.location.search).get('demo') === '1') {
+      setTimeout(startDemoMode, 500);
+    }
+  </script>
+</body>
+</html>

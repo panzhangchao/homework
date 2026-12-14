@@ -1,0 +1,17 @@
+{
+  "name": "寒假家长打印神器 · 字帖口算自律三合一",
+  "short_name": "寒假成长神器",
+  "description": "专属姓名楷体描红字帖、每日口算无限出题、21天自律积分银行",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff8ee",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
