@@ -926,7 +926,7 @@
         <div class="brand-icon">🎒</div>
         <div>
           <div class="brand-title">寒假家长打印神器 · 三合一永久版</div>
-          <div class="brand-sub">32首古诗+1-6年级生字成语 · 自动多页分页 · 无限口算 · iPad桌面App持久存档</div>
+          <div class="brand-sub">50首古诗+英语范文+1-6年级数学 · 自动多页分页 · 无限口算 · iPad桌面App持久存档</div>
         </div>
       </div>
 
@@ -954,7 +954,7 @@
         <aside class="panel no-print">
           <h2 class="panel-title">
             ✍️ 楷体描红字帖设置
-            <span class="badge">45+ 海量字库</span>
+            <span class="badge">80+ 中英字库</span>
           </h2>
 
           <div class="field-row">
@@ -971,62 +971,100 @@
           <div class="field">
             <label>📚 一键导入内置字库（古诗 / 生字 / 国学）</label>
             <select id="cb-library" onchange="applyLibraryPreset(this.value)">
-              <option value="">— 选择一键导入（45+ 字库 · 自动多页分页不截断） —</option>
-              <optgroup label="🎋 小学必背古诗 · 1–3年级（18首）">
+              <option value="">— 选择一键导入（80+ 中英字库 · 自动多页分页） —</option>
+              <optgroup label="🎋 小学必背古诗 · 1–2年级（16首）">
                 <option value="poem_jys">《静夜思》唐·李白</option>
                 <option value="poem_cx">《春晓》唐·孟浩然</option>
                 <option value="poem_ye">《咏鹅》唐·骆宾王</option>
-                <option value="poem_jn">《江南》汉乐府（江南可采莲）</option>
-                <option value="poem_hua">《画》唐·王维（远看山有色）</option>
+                <option value="poem_jn">《江南》汉乐府</option>
+                <option value="poem_hua">《画》唐·王维</option>
                 <option value="poem_mn">《悯农》唐·李绅（锄禾日当午）</option>
-                <option value="poem_feng">《风》唐·李峤（解落三秋叶）</option>
-                <option value="poem_xc">《小池》宋·杨万里（泉眼无声惜细流）</option>
-                <option value="poem_cs">《池上》唐·白居易（小娃撑小艇）</option>
-                <option value="poem_sj">《所见》清·袁枚（牧童骑黄牛）</option>
+                <option value="poem_mn2">《悯农·其一》唐·李绅（春种一粒粟）</option>
+                <option value="poem_feng">《风》唐·李峤</option>
+                <option value="poem_xc">《小池》宋·杨万里</option>
+                <option value="poem_cs">《池上》唐·白居易</option>
+                <option value="poem_sj">《所见》清·袁枚</option>
                 <option value="poem_dgql">《登鹳雀楼》唐·王之涣</option>
                 <option value="poem_wls">《望庐山瀑布》唐·李白</option>
-                <option value="poem_yl">《咏柳》唐·贺知章（碧玉妆成一树高）</option>
-                <option value="poem_cj">《村居》清·高鼎（草长莺飞二月天）</option>
-                <option value="poem_jj">《绝句》唐·杜甫（两个黄鹂鸣翠柳）</option>
-                <option value="poem_jx">《江雪》唐·柳宗元（千山鸟飞绝）</option>
-                <option value="poem_mh">《梅花》宋·王安石（墙角数枝梅）</option>
-                <option value="poem_xyz">《寻隐者不遇》唐·贾岛</option>
+                <option value="poem_yl">《咏柳》唐·贺知章</option>
+                <option value="poem_cj">《村居》清·高鼎</option>
+                <option value="poem_glyx">《古朗月行》唐·李白</option>
               </optgroup>
-              <optgroup label="🏮 小学必背古诗 · 4–6年级（14首）">
-                <option value="poem_sx">《山行》唐·杜牧（远上寒山石径斜）</option>
-                <option value="poem_qm">《清明》唐·杜牧（清明时节雨纷纷）</option>
-                <option value="poem_yzy">《游子吟》唐·孟郊（慈母手中线）</option>
-                <option value="poem_zwl">《赠汪伦》唐·李白（李白乘舟将欲行）</option>
+              <optgroup label="🏮 小学必背古诗 · 3–4年级（17首）">
+                <option value="poem_jj">《绝句》唐·杜甫（两个黄鹂鸣翠柳）</option>
+                <option value="poem_jx">《江雪》唐·柳宗元</option>
+                <option value="poem_mh">《梅花》宋·王安石</option>
+                <option value="poem_xyz">《寻隐者不遇》唐·贾岛</option>
+                <option value="poem_sx">《山行》唐·杜牧</option>
+                <option value="poem_qm">《清明》唐·杜牧</option>
+                <option value="poem_yzy">《游子吟》唐·孟郊</option>
+                <option value="poem_zwl">《赠汪伦》唐·李白</option>
                 <option value="poem_zfbdc">《早发白帝城》唐·李白</option>
                 <option value="poem_wtms">《望天门山》唐·李白</option>
                 <option value="poem_yhscq">《饮湖上初晴后雨》宋·苏轼</option>
-                <option value="poem_zljw">《赠刘景文》宋·苏轼（荷尽已无擎雨盖）</option>
-                <option value="poem_yr">《元日》宋·王安石（爆竹声中一岁除）</option>
+                <option value="poem_zljw">《赠刘景文》宋·苏轼</option>
+                <option value="poem_yr">《元日》宋·王安石</option>
                 <option value="poem_hxos">《回乡偶书》唐·贺知章</option>
                 <option value="poem_jyjr">《九月九日忆山东兄弟》唐·王维</option>
                 <option value="poem_frl">《芙蓉楼送辛渐》唐·王昌龄</option>
-                <option value="poem_tcs">《题西林壁》宋·苏轼（横看成岭侧成峰）</option>
-                <option value="poem_cc">《出塞》唐·王昌龄（秦时明月汉时关）</option>
+                <option value="poem_lc">《鹿柴》唐·王维</option>
               </optgroup>
-              <optgroup label="📖 小学 1–6 年级高频易错生字（自动分页）">
-                <option value="grade1">一年级高频易错生字（24字 · 2页）</option>
-                <option value="grade2">二年级高频易错生字（24字 · 2页）</option>
-                <option value="grade3">三年级高频易错生字（24字 · 2页）</option>
-                <option value="grade4">四年级高频易错生字（24字 · 2页）</option>
-                <option value="grade5">五年级高频易错生字（24字 · 2页）</option>
-                <option value="grade6">六年级高频易错生字（24字 · 2页）</option>
+              <optgroup label="📜 小学必背古诗词 · 5–6年级（17首）">
+                <option value="poem_tcs">《题西林壁》宋·苏轼</option>
+                <option value="poem_cc">《出塞》唐·王昌龄</option>
+                <option value="poem_lzc">《凉州词》唐·王翰（葡萄美酒夜光杯）</option>
+                <option value="poem_fqyb">《枫桥夜泊》唐·张继</option>
+                <option value="poem_bdd">《别董大》唐·高适</option>
+                <option value="poem_syz">《送元二使安西》唐·王维</option>
+                <option value="poem_bcgz">《泊船瓜洲》宋·王安石</option>
+                <option value="poem_xcjcs">《晓出净慈寺送林子方》宋·杨万里</option>
+                <option value="poem_xcsy">《乡村四月》宋·翁卷</option>
+                <option value="poem_se">《示儿》宋·陆游</option>
+                <option value="poem_jhzs">《己亥杂诗》清·龚自珍</option>
+                <option value="poem_shy">《石灰吟》明·于谦</option>
+                <option value="poem_zs">《竹石》清·郑燮</option>
+                <option value="poem_mm">《墨梅》元·王冕</option>
+                <option value="poem_cr">《春日》宋·朱熹</option>
+                <option value="poem_yjn">《忆江南》唐·白居易</option>
+                <option value="poem_hccj">《惠崇春江晚景》宋·苏轼</option>
               </optgroup>
-              <optgroup label="✨ 分类四字成语大全（4大主题）">
-                <option value="cy_spring">写景春色成语（10个成语）</option>
-                <option value="cy_study">勤奋好学成语（10个成语）</option>
-                <option value="cy_fable">寓言故事成语（10个成语）</option>
-                <option value="cy_virtue">人物品质成语（10个成语）</option>
+              <optgroup label="🔤 英语四线三格 · 必考作文范文与词库（12套）">
+                <option value="en_alpha">英文字母 Aa-Zz 规范书写</option>
+                <option value="en_greet">小学日常问候核心句型</option>
+                <option value="en_words1">高频词汇：颜色与动物（Colors & Animals）</option>
+                <option value="en_words2">高频词汇：水果与食物（Fruits & Food）</option>
+                <option value="en_essay_winter">英语范文：My Winter Holiday（我的寒假）</option>
+                <option value="en_essay_family">英语范文：My Family（我的家庭）</option>
+                <option value="en_essay_friend">英语范文：My Best Friend（我最好的朋友）</option>
+                <option value="en_essay_season">英语范文：My Favorite Season（最爱的季节）</option>
+                <option value="en_essay_weekend">英语范文：A Happy Weekend（快乐周末）</option>
+                <option value="en_essay_school">英语范文：My School（我的学校）</option>
+                <option value="en_essay_earth">英语范文：Protect the Earth（保护地球）</option>
+                <option value="en_essay_dream">英语范文：My Dream（我的梦想）</option>
               </optgroup>
-              <optgroup label="📜 经典国学启蒙（4套）">
+              <optgroup label="📖 小学 1–6 年级高频易错生字（每套36字·3页）">
+                <option value="grade1">一年级高频易错生字（36字）</option>
+                <option value="grade2">二年级高频易错生字（36字）</option>
+                <option value="grade3">三年级高频易错生字（36字）</option>
+                <option value="grade4">四年级高频易错生字（36字）</option>
+                <option value="grade5">五年级高频易错生字（36字）</option>
+                <option value="grade6">六年级高频易错生字（36字）</option>
+              </optgroup>
+              <optgroup label="✨ 分类四字成语大全（6大主题·72个成语）">
+                <option value="cy_spring">写景春色成语（12个）</option>
+                <option value="cy_study">勤奋好学成语（12个）</option>
+                <option value="cy_fable">寓言故事成语（12个）</option>
+                <option value="cy_virtue">人物品质成语（12个）</option>
+                <option value="cy_mood">神态心情成语（12个）</option>
+                <option value="cy_number">数字趣味成语（12个）</option>
+              </optgroup>
+              <optgroup label="📚 经典国学启蒙（6套）">
                 <option value="szj">《三字经》经典节选</option>
                 <option value="dzg">《弟子规》总叙与入则孝</option>
-                <option value="qzw">《千字文》开篇（天地玄黄）</option>
+                <option value="qzw">《千字文》开篇</option>
                 <option value="slqm">《声律启蒙》一东节选</option>
+                <option value="ly">《论语》经典十则节选</option>
+                <option value="zgxw">《增广贤文》励志名句</option>
               </optgroup>
             </select>
             <div class="chips">
@@ -1152,10 +1190,12 @@
             <label>难度与年级</label>
             <select id="m-level" onchange="generateMath()">
               <option value="k">幼小衔接（10以内加减法）</option>
-              <option value="g1" selected>一年级（20以内进退位加减）</option>
-              <option value="g2">二年级（100以内加减 + 表内乘除）</option>
-              <option value="g3">三年级（两位数乘一位数 + 混合运算）</option>
-              <option value="g4">四年级（三位数运算 + 括号四则混合）</option>
+              <option value="g1" selected>一年级（20以内进退位加减 + 整十数）</option>
+              <option value="g2">二年级（100以内加减 + 表内乘除 + 乘加混合）</option>
+              <option value="g3">三年级（多位数加减 + 两/三位数乘除 + 括号混合）</option>
+              <option value="g4">四年级（三位数乘除 + 小数加减 + 巧算四则混合）</option>
+              <option value="g5">五年级（小数乘除 + 简易方程如 3x+5=20）</option>
+              <option value="g6">六年级（分数乘除 + 百分数 + 比例方程 + 3.14速算）</option>
             </select>
           </div>
 
@@ -1368,6 +1408,7 @@
       poem_jn:    { title: "《江南》汉乐府 练字描红纸", layout: "poem", text: "江南可采莲，莲叶何田田。\n鱼戏莲叶间，鱼戏莲叶东，鱼戏莲叶西，鱼戏莲叶南，鱼戏莲叶北。" },
       poem_hua:   { title: "《画》唐·王维 练字描红纸", layout: "poem", text: "远看山有色，近听水无声。\n春去花还在，人来鸟不惊。" },
       poem_mn:    { title: "《悯农》唐·李绅 练字描红纸", layout: "poem", text: "锄禾日当午，汗滴禾下土。\n谁知盘中餐，粒粒皆辛苦。" },
+      poem_mn2:   { title: "《悯农·其一》唐·李绅 练字描红纸", layout: "poem", text: "春种一粒粟，秋收万颗子。\n四海无闲田，农夫犹饿死。" },
       poem_feng:  { title: "《风》唐·李峤 练字描红纸", layout: "poem", text: "解落三秋叶，能开二月花。\n过江千尺浪，入竹万竿斜。" },
       poem_xc:    { title: "《小池》宋·杨万里 练字描红纸", layout: "poem", text: "泉眼无声惜细流，树阴照水爱晴柔。\n小荷才露尖尖角，早有蜻蜓立上头。" },
       poem_cs:    { title: "《池上》唐·白居易 练字描红纸", layout: "poem", text: "小娃撑小艇，偷采白莲回。\n不解藏踪迹，浮萍一道开。" },
@@ -1376,6 +1417,7 @@
       poem_wls:   { title: "《望庐山瀑布》唐·李白 练字描红纸", layout: "poem", text: "日照香炉生紫烟，遥看瀑布挂前川。\n飞流直下三千尺，疑是银河落九天。" },
       poem_yl:    { title: "《咏柳》唐·贺知章 练字描红纸", layout: "poem", text: "碧玉妆成一树高，万条垂下绿丝绦。\n不知细叶谁裁出，二月春风似剪刀。" },
       poem_cj:    { title: "《村居》清·高鼎 练字描红纸", layout: "poem", text: "草长莺飞二月天，拂堤杨柳醉春烟。\n儿童散学归来早，忙趁东风放纸鸢。" },
+      poem_glyx:  { title: "《古朗月行》唐·李白 练字描红纸", layout: "poem", text: "小时不识月，呼作白玉盘。\n又疑瑶台镜，飞在青云端。" },
       poem_jj:    { title: "《绝句》唐·杜甫 练字描红纸", layout: "poem", text: "两个黄鹂鸣翠柳，一行白鹭上青天。\n窗含西岭千秋雪，门泊东吴万里船。" },
       poem_jx:    { title: "《江雪》唐·柳宗元 练字描红纸", layout: "poem", text: "千山鸟飞绝，万径人踪灭。\n孤舟蓑笠翁，独钓寒江雪。" },
       poem_mh:    { title: "《梅花》宋·王安石 练字描红纸", layout: "poem", text: "墙角数枝梅，凌寒独自开。\n遥知不是雪，为有暗香来。" },
@@ -1392,22 +1434,62 @@
       poem_hxos:  { title: "《回乡偶书》唐·贺知章 练字描红纸", layout: "poem", text: "少小离家老大回，乡音无改鬓毛衰。\n儿童相见不相识，笑问客从何处来。" },
       poem_jyjr:  { title: "《九月九日忆山东兄弟》唐·王维 练字描红纸", layout: "poem", text: "独在异乡为异客，每逢佳节倍思亲。\n遥知兄弟登高处，遍插茱萸少一人。" },
       poem_frl:   { title: "《芙蓉楼送辛渐》唐·王昌龄 练字描红纸", layout: "poem", text: "寒雨连江夜入吴，平明送客楚山孤。\n洛阳亲友如相问，一片冰心在玉壶。" },
+      poem_lc:    { title: "《鹿柴》唐·王维 练字描红纸", layout: "poem", text: "空山不见人，但闻人语响。\n返景入深林，复照青苔上。" },
       poem_tcs:   { title: "《题西林壁》宋·苏轼 练字描红纸", layout: "poem", text: "横看成岭侧成峰，远近高低各不同。\n不识庐山真面目，只缘身在此山中。" },
       poem_cc:    { title: "《出塞》唐·王昌龄 练字描红纸", layout: "poem", text: "秦时明月汉时关，万里长征人未还。\n但使龙城飞将在，不教胡马度阴山。" },
-      grade1:     { title: "一年级高频易错生字描红纸（24字）", layout: "single", text: "春秋冬风雪花飞入姓什么双国王方青清晴情请生字左右" },
-      grade2:     { title: "二年级高频易错生字描红纸（24字）", layout: "single", text: "宽顶肚皮孩跳变极片傍海带给法如脚它娃她毛更知知识" },
-      grade3:     { title: "三年级高频易错生字描红纸（24字）", layout: "single", text: "晨绒球汉艳服装扮读静停粗影落荒笛舞狂罚假互所够猜" },
-      grade4:     { title: "四年级高频易错生字描红纸（24字）", layout: "single", text: "潮据堤阔盼滚顿逐渐堵犹崩震霎余鹅卵坑洼填庄稼俗跃" },
-      grade5:     { title: "五年级高频易错生字描红纸（24字）", layout: "single", text: "宜鹤嫌朱嵌框匣哨恩韵亩播浇吩咐亭榨慕矮谈懂兰箩婆" },
-      grade6:     { title: "六年级高频易错生字描红纸（24字）", layout: "single", text: "毯陈裳虹蹄腐稍微笑缀窥幽雅案拙薄糊蕾襟恍怨德鹊蝉" },
-      cy_spring:  { title: "写景春色四字成语描红纸（10个）", layout: "poem", text: "春暖花开，鸟语花香，万紫千红，草长莺飞，春意盎然。\n风和日丽，百花齐放，绿树成荫，山清水秀，世外桃源。" },
-      cy_study:   { title: "勤奋好学四字成语描红纸（10个）", layout: "poem", text: "专心致志，勤学苦练，废寝忘食，悬梁刺股，囊萤映雪。\n凿壁偷光，水滴石穿，持之以恒，锲而不舍，博学多才。" },
-      cy_fable:   { title: "寓言故事四字成语描红纸（10个）", layout: "poem", text: "画龙点睛，精卫填海，卧薪尝胆，刻舟求剑，掩耳盗铃。\n守株待兔，亡羊补牢，拔苗助长，井底之蛙，狐假虎威。" },
-      cy_virtue:  { title: "人物品质四字成语描红纸（10个）", layout: "poem", text: "诚实守信，拾金不昧，助人为乐，大公无私，舍己为人。\n谦虚谨慎，不骄不躁，尊老爱幼，团结友爱，自强不息。" },
-      szj:        { title: "《三字经》经典节选描红纸", layout: "poem", text: "人之初，性本善，性相近，习相远。\n苟不教，性乃迁，教之道，贵以专。\n玉不琢，不成器，人不学，不知义。" },
-      dzg:        { title: "《弟子规》总叙与入则孝描红纸", layout: "poem", text: "弟子规，圣人训，首孝悌，次谨信。\n泛爱众，而亲仁，有余力，则学文。\n父母呼，应勿缓，父母命，行勿懒。" },
-      qzw:        { title: "《千字文》开篇描红纸", layout: "poem", text: "天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。\n寒来暑往，秋收冬藏。闰余成岁，律吕调阳。" },
-      slqm:       { title: "《声律启蒙》一东节选描红纸", layout: "poem", text: "云对雨，雪对风，晚照对晴空。\n来鸿对去燕，宿鸟对鸣虫。\n三尺剑，六钧弓，岭北对江东。" }
+      poem_lzc:   { title: "《凉州词》唐·王翰 练字描红纸", layout: "poem", text: "葡萄美酒夜光杯，欲饮琵琶马上催。\n醉卧沙场君莫笑，古来征战几人回。" },
+      poem_fqyb:  { title: "《枫桥夜泊》唐·张继 练字描红纸", layout: "poem", text: "月落乌啼霜满天，江枫渔火对愁眠。\n姑苏城外寒山寺，夜半钟声到客船。" },
+      poem_bdd:   { title: "《别董大》唐·高适 练字描红纸", layout: "poem", text: "千里黄云白日曛，北风吹雁雪纷纷。\n莫愁前路无知己，天下谁人不识君。" },
+      poem_syz:   { title: "《送元二使安西》唐·王维 练字描红纸", layout: "poem", text: "渭城朝雨浥轻尘，客舍青青柳色新。\n劝君更尽一杯酒，西出阳关无故人。" },
+      poem_bcgz:  { title: "《泊船瓜洲》宋·王安石 练字描红纸", layout: "poem", text: "京口瓜洲一水间，钟山只隔数重山。\n春风又绿江南岸，明月何时照我还。" },
+      poem_xcjcs: { title: "《晓出净慈寺送林子方》宋·杨万里 练字描红纸", layout: "poem", text: "毕竟西湖六月中，风光不与四时同。\n接天莲叶无穷碧，映日荷花别样红。" },
+      poem_xcsy:  { title: "《乡村四月》宋·翁卷 练字描红纸", layout: "poem", text: "绿遍山原白满川，子规声里雨如烟。\n乡村四月闲人少，才了蚕桑又插田。" },
+      poem_se:    { title: "《示儿》宋·陆游 练字描红纸", layout: "poem", text: "死去元知万事空，但悲不见九州同。\n王师北定中原日，家祭无忘告乃翁。" },
+      poem_jhzs:  { title: "《己亥杂诗》清·龚自珍 练字描红纸", layout: "poem", text: "九州生气恃风雷，万马齐喑究可哀。\n我劝天公重抖擞，不拘一格降人才。" },
+      poem_shy:   { title: "《石灰吟》明·于谦 练字描红纸", layout: "poem", text: "千锤万凿出深山，烈火焚烧若等闲。\n粉骨碎身浑不怕，要留清白在人间。" },
+      poem_zs:    { title: "《竹石》清·郑燮 练字描红纸", layout: "poem", text: "咬定青山不放松，立根原在破岩中。\n千磨万击还坚劲，任尔东西南北风。" },
+      poem_mm:    { title: "《墨梅》元·王冕 练字描红纸", layout: "poem", text: "我家洗砚池头树，朵朵花开淡墨痕。\n不要人夸好颜色，只留清气满乾坤。" },
+      poem_cr:    { title: "《春日》宋·朱熹 练字描红纸", layout: "poem", text: "胜日寻芳泗水滨，无边光景一时新。\n等闲识得东风面，万紫千红总是春。" },
+      poem_yjn:   { title: "《忆江南》唐·白居易 练字描红纸", layout: "poem", text: "江南好，风景旧曾谙。\n日出江花红胜火，春来江水绿如蓝。能不忆江南？" },
+      poem_hccj:  { title: "《惠崇春江晚景》宋·苏轼 练字描红纸", layout: "poem", text: "竹外桃花三两枝，春江水暖鸭先知。\n蒌蒿满地芦芽短，正是河豚欲上时。" },
+
+      // 英语四线三格与范文
+      en_alpha: { title: "英文字母 Aa-Zz 四线三格描红纸", grid: "english", layout: "single", text: "Aa Bb Cc Dd Ee Ff Gg\nHh Ii Jj Kk Ll Mm Nn\nOo Pp Qq Rr Ss Tt\nUu Vv Ww Xx Yy Zz" },
+      en_greet: { title: "小学英语日常问候句型描红纸", grid: "english", layout: "single", text: "Good morning, everyone!\nHow are you today?\nI am fine, thank you.\nNice to meet you!\nSee you tomorrow!" },
+      en_words1: { title: "小学英语高频词汇：颜色与动物", grid: "english", layout: "single", text: "red blue green yellow orange\npink purple white black brown\ncat dog bird fish panda\ntiger lion monkey elephant rabbit" },
+      en_words2: { title: "小学英语高频词汇：水果与食物", grid: "english", layout: "single", text: "apple banana pear grape peach\norange mango watermelon lemon\nbread milk egg rice cake\nnoodles juice soup chicken fish" },
+      en_essay_winter: { title: "英语范文：My Winter Holiday（我的寒假）", grid: "english", layout: "single", text: "My winter holiday is coming soon.\nI am very happy and excited.\nEvery day I do my homework first.\nI also read books and play sports.\nDuring the Spring Festival,\nI will visit my grandparents.\nWe will eat dumplings together.\nI hope to have a great holiday!" },
+      en_essay_family: { title: "英语范文：My Family（我的家庭）", grid: "english", layout: "single", text: "There are three people in my family.\nThey are my father, my mother and me.\nMy father is tall and kind.\nHe likes reading books after work.\nMy mother is a great cook.\nShe makes delicious food every day.\nWe often go to the park on Sundays.\nI love my sweet family very much!" },
+      en_essay_friend: { title: "英语范文：My Best Friend（我最好的朋友）", grid: "english", layout: "single", text: "Lily is my best friend at school.\nShe is ten years old and very clever.\nShe has big eyes and long hair.\nHer favorite subject is English.\nShe often helps me with my study.\nAfter class we play games together.\nWe share snacks and happy stories.\nI am lucky to have such a good friend." },
+      en_essay_season: { title: "英语范文：My Favorite Season（我最爱的季节）", grid: "english", layout: "single", text: "There are four seasons in a year.\nMy favorite season is spring.\nIn spring, the weather is warm.\nThe trees turn green and flowers bloom.\nBirds sing happily in the sky.\nI can fly kites with my friends.\nWe also go on a picnic in the park.\nSpring brings us hope and joy!" },
+      en_essay_weekend: { title: "英语范文：A Happy Weekend（快乐的周末）", grid: "english", layout: "single", text: "Last weekend was very wonderful.\nOn Saturday morning, I did homework.\nIn the afternoon, I played football.\nOn Sunday, we went to the zoo.\nI saw cute pandas and tall giraffes.\nWe took many nice photos there.\nIn the evening, we had a big dinner.\nWhat a happy weekend it was!" },
+      en_essay_school: { title: "英语范文：My School（我的学校）", grid: "english", layout: "single", text: "My school is big and beautiful.\nThere is a large playground in it.\nMany green trees stand around us.\nOur classroom is clean and bright.\nThe teachers are kind and helpful.\nWe learn Chinese, math and English.\nWe play sports after class every day.\nI really love my school life!" },
+      en_essay_earth: { title: "英语范文：Protect the Earth（保护地球）", grid: "english", layout: "single", text: "The Earth is our only home.\nWe must do our best to protect it.\nFirst, we should save water every day.\nSecond, we can walk or ride bikes.\nDo not throw rubbish everywhere.\nWe should plant more green trees.\nReuse paper and say no to plastic.\nLet us make the Earth clean again!" },
+      en_essay_dream: { title: "英语范文：My Dream（我的梦想）", grid: "english", layout: "single", text: "Everyone has a dream in their heart.\nMy dream is to be a scientist.\nI love science and asking questions.\nI want to invent useful robots.\nThey can help people do hard work.\nTo make my dream come true,\nI will study hard every single day.\nNothing is impossible if we try!" },
+
+      // 1-6年级高频易错生字（每套36字）
+      grade1: { title: "一年级高频易错生字描红纸（36字）", layout: "single", text: "春秋冬风雪花飞入姓什么双国王方青清晴情请生字左右红时动万吃叫主江住没以会走" },
+      grade2: { title: "二年级高频易错生字描红纸（36字）", layout: "single", text: "宽顶肚皮孩跳变极片傍海带给法如脚它娃她毛更知知识园孔桥群队旗铜号领巾杨壮桐" },
+      grade3: { title: "三年级高频易错生字描红纸（36字）", layout: "single", text: "晨绒球汉艳服装扮读静停粗影落荒笛舞狂罚假互所够猜扬臂寒径斜霜赠刘盖菊残君橙" },
+      grade4: { title: "四年级高频易错生字描红纸（36字）", layout: "single", text: "潮据堤阔盼滚顿逐渐堵犹崩震霎余鹅卵坑洼填庄稼俗跃葡稻熟豌按舒适恐枪耐探愉曾" },
+      grade5: { title: "五年级高频易错生字描红纸（36字）", layout: "single", text: "宜鹤嫌朱嵌框匣哨恩韵亩播浇吩咐亭榨慕矮谈懂兰箩婆糕饼浸缠茶捡汛访鞋挽隔懒惰" },
+      grade6: { title: "六年级高频易错生字描红纸（36字）", layout: "single", text: "毯陈裳虹蹄腐稍微笑缀窥幽雅案拙薄糊蕾襟恍怨德鹊蝉律崖渡索政宾盏栏汇爆宣阅制" },
+
+      // 6大主题成语
+      cy_spring: { title: "写景春色四字成语描红纸（12个）", layout: "poem", text: "春暖花开，鸟语花香，万紫千红，草长莺飞，春意盎然，风和日丽。\n百花齐放，绿树成荫，山清水秀，世外桃源，桃红柳绿，生机勃勃。" },
+      cy_study:  { title: "勤奋好学四字成语描红纸（12个）", layout: "poem", text: "专心致志，勤学苦练，废寝忘食，悬梁刺股，囊萤映雪，凿壁偷光。\n水滴石穿，持之以恒，锲而不舍，博学多才，学而不厌，温故知新。" },
+      cy_fable:  { title: "寓言故事四字成语描红纸（12个）", layout: "poem", text: "画龙点睛，精卫填海，卧薪尝胆，刻舟求剑，掩耳盗铃，守株待兔。\n亡羊补牢，拔苗助长，井底之蛙，狐假虎威，自相矛盾，滥竽充数。" },
+      cy_virtue: { title: "人物品质四字成语描红纸（12个）", layout: "poem", text: "诚实守信，拾金不昧，助人为乐，大公无私，舍己为人，谦虚谨慎。\n不骄不躁，尊老爱幼，团结友爱，自强不息，坚韧不拔，一诺千金。" },
+      cy_mood:   { title: "神态心情四字成语描红纸（12个）", layout: "poem", text: "眉开眼笑，兴高采烈，喜出望外，手舞足蹈，神采奕奕，全神贯注。\n目瞪口呆，垂头丧气，大惊失色，心旷神怡，欣喜若狂，从容不迫。" },
+      cy_number: { title: "数字趣味四字成语描红纸（12个）", layout: "poem", text: "一心一意，两全其美，三心二意，四面八方，五颜六色，六神无主。\n七上八下，八仙过海，九牛一毛，十全十美，百发百中，千军万马。" },
+
+      // 6套国学经典
+      szj:  { title: "《三字经》经典节选描红纸", layout: "poem", text: "人之初，性本善，性相近，习相远。\n苟不教，性乃迁，教之道，贵以专。\n玉不琢，不成器，人不学，不知义。" },
+      dzg:  { title: "《弟子规》总叙与入则孝描红纸", layout: "poem", text: "弟子规，圣人训，首孝悌，次谨信。\n泛爱众，而亲仁，有余力，则学文。\n父母呼，应勿缓，父母命，行勿懒。" },
+      qzw:  { title: "《千字文》开篇描红纸", layout: "poem", text: "天地玄黄，宇宙洪荒。日月盈昃，辰宿列张。\n寒来暑往，秋收冬藏。闰余成岁，律吕调阳。" },
+      slqm: { title: "《声律启蒙》一东节选描红纸", layout: "poem", text: "云对雨，雪对风，晚照对晴空。\n来鸿对去燕，宿鸟对鸣虫。\n三尺剑，六钧弓，岭北对江东。" },
+      ly:   { title: "《论语》经典名句描红纸", layout: "poem", text: "学而时习之，不亦说乎？有朋自远方来，不亦乐乎？\n温故而知新，可以为师矣。学而不思则罔，思而不学则殆。\n三人行，必有我师焉。" },
+      zgxw: { title: "《增广贤文》励志名句描红纸", layout: "poem", text: "一年之计在于春，一日之计在于晨。\n一寸光阴一寸金，寸金难买寸光阴。\n读书须用意，一字值千金。" }
     };
 
     let currentTab = 'copybook';
@@ -1665,11 +1747,11 @@
     function applyLibraryPreset(key) {
       if (!key || !COPYBOOK_LIBRARY[key]) return;
       const item = COPYBOOK_LIBRARY[key];
-      document.getElementById('cb-grid').value = 'mi';
-      document.getElementById('cb-layout').value = item.layout;
-      document.getElementById('cb-title').value = item.title;
-      document.getElementById('cb-content').value = item.text;
-      document.getElementById('cb-name-repeat').checked = false;
+      document.getElementById("cb-grid").value = item.grid || "mi";
+      document.getElementById("cb-layout").value = item.layout || "poem";
+      document.getElementById("cb-title").value = item.title;
+      document.getElementById("cb-content").value = item.text;
+      document.getElementById("cb-name-repeat").checked = false;
       renderCopybook();
       showToast(`已导入：${item.title}`);
     }
@@ -1769,28 +1851,34 @@
       container.innerHTML = "";
 
       if (gridType === "english") {
-        const lines = rawContent.split(/\n+/).filter(Boolean);
-        const ROWS_PER_PAGE = 11;
-        const totalPages = Math.max(1, Math.ceil(lines.length / ROWS_PER_PAGE));
+        const lines = rawContent.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const enRows = [];
+        lines.forEach(line => {
+          enRows.push({ mode: "sample", text: line });
+          enRows.push({ mode: "trace", text: line });
+        });
+        const ROWS_PER_PAGE = 12;
+        const totalPages = Math.max(1, Math.ceil(enRows.length / ROWS_PER_PAGE));
         for (let p = 0; p < totalPages; p++) {
           const sheet = createSheetElement(title, name, grade, p + 1, totalPages);
           const body = sheet.querySelector(".copybook-rows");
-          const pageLines = lines.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
-          for (let r = 0; r < ROWS_PER_PAGE; r++) {
-            const lineText = pageLines[r] || (p === 0 ? lines[r % Math.max(1, lines.length)] : "");
-            const tokens = (lineText || "").split(/\s+/).filter(Boolean);
+          const pageRows = enRows.slice(p * ROWS_PER_PAGE, (p + 1) * ROWS_PER_PAGE);
+          while (pageRows.length < ROWS_PER_PAGE) pageRows.push({ mode: "blank", text: "" });
+          pageRows.forEach(item => {
             const rowEl = document.createElement("div");
             rowEl.className = "en-row";
             rowEl.innerHTML = makeEnglishLineSVG(color);
-            tokens.forEach((tok, idx) => {
+            if (item.text) {
               const span = document.createElement("span");
               span.className = "en-glyph";
-              span.textContent = tok;
-              span.style.color = idx === 0 ? "#111827" : `rgba(17, 24, 39, ${opacity})`;
+              span.style.fontSize = item.text.length > 34 ? "25px" : (item.text.length > 26 ? "29px" : "34px");
+              span.style.letterSpacing = "0.02em";
+              span.textContent = item.text;
+              span.style.color = item.mode === "sample" ? "#111827" : `rgba(17, 24, 39, ${opacity})`;
               rowEl.appendChild(span);
-            });
+            }
             body.appendChild(rowEl);
-          }
+          });
           container.appendChild(sheet);
         }
         return;
@@ -1886,85 +1974,159 @@
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-    function createOneMathQuestion(level, allowBlank) {
-      let expr = '', ans = 0;
-      const isBlank = allowBlank && Math.random() < 0.35;
+    function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+    function fmtDec(n) { return Number(n.toFixed(4)).toString(); }
 
-      if (level === 'k') {
+    function createOneMathQuestion(level, allowBlank) {
+      let expr = "", ans = "";
+      const isBlank = allowBlank && Math.random() < 0.3;
+
+      if (level === "k") {
         if (Math.random() < 0.55) {
           const a = randInt(1, 9), b = randInt(1, 10 - a);
-          ans = a + b;
-          expr = isBlank ? `${a} + (   ) = ${ans}` : `${a} + ${b} =`;
-          if (isBlank) ans = b;
+          const s = a + b;
+          expr = isBlank ? `${a} + (   ) = ${s}` : `${a} + ${b} =`;
+          ans = String(isBlank ? b : s);
         } else {
           const a = randInt(2, 10), b = randInt(1, a - 1);
-          ans = a - b;
-          expr = isBlank ? `${a} - (   ) = ${ans}` : `${a} - ${b} =`;
-          if (isBlank) ans = b;
+          const d = a - b;
+          expr = isBlank ? `${a} - (   ) = ${d}` : `${a} - ${b} =`;
+          ans = String(isBlank ? b : d);
         }
-      } else if (level === 'g1') {
-        if (Math.random() < 0.5) {
-          const a = randInt(3, 15), b = randInt(2, 20 - a);
-          ans = a + b;
-          expr = isBlank ? `${a} + (   ) = ${ans}` : `${a} + ${b} =`;
-          if (isBlank) ans = b;
-        } else {
-          const a = randInt(11, 20), b = randInt(2, 9);
-          ans = a - b;
-          expr = isBlank ? `${a} - (   ) = ${ans}` : `${a} - ${b} =`;
-          if (isBlank) ans = b;
-        }
-      } else if (level === 'g2') {
-        const mode = randInt(1, 4);
+      } else if (level === "g1") {
+        const mode = randInt(1, 3);
         if (mode === 1) {
-          const a = randInt(12, 75), b = randInt(8, 99 - a);
-          ans = a + b;
-          expr = isBlank ? `${a} + (   ) = ${ans}` : `${a} + ${b} =`;
-          if (isBlank) ans = b;
+          const a = randInt(4, 16), b = randInt(3, 20 - a);
+          const s = a + b;
+          expr = isBlank ? `${a} + (   ) = ${s}` : `${a} + ${b} =`;
+          ans = String(isBlank ? b : s);
         } else if (mode === 2) {
-          const a = randInt(25, 99), b = randInt(7, a - 5);
-          ans = a - b;
-          expr = isBlank ? `${a} - (   ) = ${ans}` : `${a} - ${b} =`;
-          if (isBlank) ans = b;
+          const a = randInt(11, 20), b = randInt(2, 9);
+          const d = a - b;
+          expr = isBlank ? `${a} - (   ) = ${d}` : `${a} - ${b} =`;
+          ans = String(isBlank ? b : d);
+        } else {
+          const a = randInt(1, 7) * 10, b = randInt(1, 9);
+          expr = `${a} + ${b} =`;
+          ans = String(a + b);
+        }
+      } else if (level === "g2") {
+        const mode = randInt(1, 5);
+        if (mode === 1) {
+          const a = randInt(18, 75), b = randInt(9, 99 - a);
+          const s = a + b;
+          expr = isBlank ? `${a} + (   ) = ${s}` : `${a} + ${b} =`;
+          ans = String(isBlank ? b : s);
+        } else if (mode === 2) {
+          const a = randInt(32, 99), b = randInt(8, a - 6);
+          const d = a - b;
+          expr = isBlank ? `${a} - (   ) = ${d}` : `${a} - ${b} =`;
+          ans = String(isBlank ? b : d);
         } else if (mode === 3) {
           const a = randInt(2, 9), b = randInt(2, 9);
-          ans = a * b;
-          expr = isBlank ? `${a} × (   ) = ${ans}` : `${a} × ${b} =`;
-          if (isBlank) ans = b;
-        } else {
+          expr = isBlank ? `${a} × (   ) = ${a * b}` : `${a} × ${b} =`;
+          ans = String(isBlank ? b : a * b);
+        } else if (mode === 4) {
           const b = randInt(2, 9), q = randInt(2, 9);
-          ans = q;
           expr = `${b * q} ÷ ${b} =`;
-        }
-      } else if (level === 'g3') {
-        const mode = randInt(1, 3);
-        if (mode === 1) {
-          const a = randInt(12, 98), b = randInt(2, 9);
-          ans = a * b;
-          expr = `${a} × ${b} =`;
-        } else if (mode === 2) {
-          const a = randInt(3, 9), b = randInt(3, 9), c = randInt(5, 45);
-          ans = a * b + c;
-          expr = `${a} × ${b} + ${c} =`;
+          ans = String(q);
         } else {
-          const b = randInt(2, 9), q = randInt(11, 45);
-          ans = q;
+          const a = randInt(2, 9), b = randInt(2, 9), c = randInt(4, 25);
+          expr = `${a} × ${b} + ${c} =`;
+          ans = String(a * b + c);
+        }
+      } else if (level === "g3") {
+        const mode = randInt(1, 4);
+        if (mode === 1) {
+          const a = randInt(125, 680), b = randInt(85, 490);
+          expr = `${a} + ${b} =`;
+          ans = String(a + b);
+        } else if (mode === 2) {
+          const a = randInt(24, 185), b = randInt(3, 9);
+          expr = `${a} × ${b} =`;
+          ans = String(a * b);
+        } else if (mode === 3) {
+          const b = randInt(2, 9), q = randInt(12, 68);
           expr = `${b * q} ÷ ${b} =`;
+          ans = String(q);
+        } else {
+          const a = randInt(12, 45), b = randInt(8, 35), c = randInt(2, 6);
+          expr = `(${a} + ${b}) × ${c} =`;
+          ans = String((a + b) * c);
+        }
+      } else if (level === "g4") {
+        const mode = randInt(1, 5);
+        if (mode === 1) {
+          const a = randInt(105, 340), b = randInt(12, 38);
+          expr = `${a} × ${b} =`;
+          ans = String(a * b);
+        } else if (mode === 2) {
+          const b = randInt(12, 35), q = randInt(8, 28);
+          expr = `${b * q} ÷ ${b} =`;
+          ans = String(q);
+        } else if (mode === 3) {
+          const a = randInt(15, 95) / 10, b = randInt(12, 88) / 10;
+          expr = `${a.toFixed(1)} + ${b.toFixed(1)} =`;
+          ans = fmtDec(a + b);
+        } else if (mode === 4) {
+          const a = randInt(55, 145) / 10, b = randInt(12, 48) / 10;
+          expr = `${a.toFixed(1)} - ${b.toFixed(1)} =`;
+          ans = fmtDec(a - b);
+        } else {
+          const pairs = [[25, 4], [25, 8], [25, 12], [25, 16], [125, 8], [125, 16], [50, 14]];
+          const p = pairs[randInt(0, pairs.length - 1)];
+          expr = `${p[0]} × ${p[1]} =`;
+          ans = String(p[0] * p[1]);
+        }
+      } else if (level === "g5") {
+        const mode = randInt(1, 4);
+        if (mode === 1) {
+          const a = randInt(12, 85) / 10, b = randInt(2, 9);
+          expr = `${a.toFixed(1)} × ${b} =`;
+          ans = fmtDec(a * b);
+        } else if (mode === 2) {
+          const a = randInt(12, 45) / 10, b = randInt(2, 8) / 10;
+          expr = `${a.toFixed(1)} × ${b.toFixed(1)} =`;
+          ans = fmtDec(a * b);
+        } else if (mode === 3) {
+          const b = randInt(2, 9) / 10, q = randInt(3, 18);
+          const a = Number((b * q).toFixed(2));
+          expr = `${a} ÷ ${b.toFixed(1)} =`;
+          ans = String(q);
+        } else {
+          const a = randInt(2, 7), x = randInt(2, 15), b = randInt(3, 25);
+          expr = `${a}x + ${b} = ${a * x + b}  x=`;
+          ans = String(x);
         }
       } else {
-        const mode = randInt(1, 3);
+        // 六年级：分数乘除 + 百分数 + 比例方程 + 3.14圆周率速算
+        const mode = randInt(1, 4);
         if (mode === 1) {
-          const a = randInt(120, 480), b = randInt(80, 390);
-          ans = a + b;
-          expr = `${a} + ${b} =`;
+          const den1 = [2, 3, 4, 5, 6, 8][randInt(0, 5)];
+          const num1 = randInt(1, den1 - 1);
+          const den2 = [2, 3, 4, 5, 6, 8][randInt(0, 5)];
+          const num2 = randInt(1, den2 - 1);
+          const rn = num1 * num2, rd = den1 * den2;
+          const g = gcd(rn, rd);
+          expr = `${num1}/${den1} × ${num2}/${den2} =`;
+          ans = rd / g === 1 ? String(rn / g) : `${rn / g}/${rd / g}`;
         } else if (mode === 2) {
-          const a = randInt(15, 65), b = randInt(12, 48), c = randInt(2, 6);
-          ans = (a + b) * c;
-          expr = `(${a} + ${b}) × ${c} =`;
+          const pcts = [10, 20, 25, 40, 50, 75, 80];
+          const p = pcts[randInt(0, pcts.length - 1)];
+          const base = randInt(2, 25) * 4;
+          expr = `${p}% × ${base} =`;
+          ans = fmtDec((p * base) / 100);
+        } else if (mode === 3) {
+          const k = randInt(2, 9);
+          const b = randInt(2, 8), c = randInt(2, 9);
+          const a = b * k;
+          const x = c * k;
+          expr = `${a} : ${b} = x : ${c}  x=`;
+          ans = String(x);
         } else {
-          const b = randInt(11, 25), q = randInt(4, 18);
-          ans = q;
-          expr = `${b * q} ÷ ${b} =`;
+          const r = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 20, 25][randInt(0, 13)];
+          expr = `3.14 × ${r} =`;
+          ans = fmtDec(3.14 * r);
         }
       }
       return { expr, ans };
